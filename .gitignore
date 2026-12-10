@@ -38,3 +38,6 @@ github-upload
 
 # Workspace agent notes (not part of the delivered project)
 AGENTS.md
+
+# Local preview proxy launcher (workspace-specific ports)
+scripts/preview.mjs
