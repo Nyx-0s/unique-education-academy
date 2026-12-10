@@ -7,8 +7,10 @@ import {
   examTimetable,
 } from "../content/exams";
 import { ArrowUpRight } from "../components/Icons";
+import { Figure, PhotoCredits, PhotoStrip } from "../components/Photo";
 import { ConsultationBand, PageHero, SectionHead } from "../components/sections";
 import { Reveal, usePageMeta } from "../components/primitives";
+import { photos } from "../content/photos";
 
 export function ExamsPage() {
   usePageMeta(
@@ -37,6 +39,12 @@ export function ExamsPage() {
               <strong>{m.v}</strong>
             </div>
           ))}
+        </div>
+      </section>
+
+      <section className="shell">
+        <div className="photo-lead">
+          <Figure photo={photos.examHall} priority />
         </div>
       </section>
 
@@ -125,6 +133,7 @@ export function ExamsPage() {
             </Reveal>
           ))}
         </div>
+        <PhotoStrip items={[photos.physical, photos.officers, photos.railway]} />
       </section>
 
       <section className="shell" style={{ paddingBottom: "clamp(2rem,4vw,3rem)" }}>
@@ -141,6 +150,12 @@ export function ExamsPage() {
           </Link>
         </div>
       </section>
+
+      <div className="shell">
+        <PhotoCredits
+          items={[photos.examHall, photos.physical, photos.officers, photos.railway]}
+        />
+      </div>
 
       <div className="shell">
         <ConsultationBand
