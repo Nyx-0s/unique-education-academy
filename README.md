@@ -93,16 +93,20 @@ limits per IP and then tries, in order:
    is on Cloudflare: enable Email Routing, verify the destination inbox, then add a *Send email*
    binding to the Worker (Settings → Bindings). Set `ENQUIRY_FROM` to a sender on your zone.
 2. **Resend** — if the `RESEND_API_KEY` secret exists (needs a verified sender in `ENQUIRY_FROM`).
-3. **FormSubmit relay** to `ENQUIRY_TO` — no account, but FormSubmit now sits behind a bot
-   challenge, so server-side relays are often rejected with 403.
-4. If every route fails, the form hands the written message to WhatsApp or email instead of
+3. **Web3Forms** — if `WEB3FORMS_KEY` exists. Free, no account: enter the inbox address at
+   web3forms.com and the key arrives by email. Works without owning a domain, which makes it the
+   practical choice on a `*.freecode.page` / `*.workers.dev` address.
+4. **FormSubmit relay** to `ENQUIRY_TO` — no account, but FormSubmit now sits behind a bot
+   challenge, so server-side relays are usually rejected with 403.
+5. If every route fails, the form hands the written message to WhatsApp or email instead of
    pretending it was delivered. No enquiry is lost.
 
 `ENQUIRY_TO` is a plain variable in `wrangler.jsonc` (public information, not a secret).
 
 ```sh
+bunx wrangler secret put WEB3FORMS_KEY     # key emailed by web3forms.com
 bunx wrangler secret put ENQUIRY_FROM      # e.g. "Academy <enquiries@yourdomain.in>"
-bunx wrangler secret put RESEND_API_KEY    # only if you prefer Resend over Email Routing
+bunx wrangler secret put RESEND_API_KEY    # only if you prefer Resend over the others
 ```
 
 Check what the deployed Worker will use:

@@ -42,35 +42,55 @@ When you have it, pick **one** of these two routes.
 2. Tap **+**, choose **Publish**, then **Publish site**.
 3. Send me the link. I will check it end to end and then connect your domain.
 
-### Route B — GitHub, then Cloudflare
+### Route B — GitHub (already prepared, one command)
 
-1. Create a repository on GitHub (private is fine).
-2. Upload the contents of the `github-upload/unique-education-academy/` folder — not the folder
-   itself, the files inside it.
-3. On Cloudflare: **Workers & Pages → Create → Connect to Git**, pick the repository, and accept the
-   detected settings (`bun run build`, output `dist`).
-4. Add the domain under **Settings → Domains & Routes → Add custom domain**. Cloudflare writes the
-   DNS records for you. If your registrar is not Cloudflare, copy the two nameservers Cloudflare
-   shows into the registrar’s DNS settings; it can take a few hours to take effect.
+The project is a git repository with one clean commit, ready to push. On GitHub:
+
+1. Open **github.com/new**. Name it `unique-education-academy`, keep it **Private** or Public as you
+   prefer, and do **not** tick “Add a README”.
+2. Copy the two commands GitHub shows under “push an existing repository”, then run them in the
+   folder from the ZIP — they look like:
+
+   ```sh
+   git remote add origin https://github.com/YOUR-NAME/unique-education-academy.git
+   git push -u origin main
+   ```
+
+   GitHub asks for a password: paste a **Personal Access Token** (GitHub → Settings → Developer
+   settings → Tokens (classic) → Generate new token → tick `repo`), not your account password.
+3. Deploy: Cloudflare → **Workers & Pages → Create → Connect to Git**, pick the repo. Build command
+   `bun run build`, output `dist`. Then **Settings → Bindings → Send email** and add
+   `WEB3FORMS_KEY` under Variables and Secrets, so the form keeps working.
+4. Add the domain under **Settings → Domains & Routes → Add custom domain**.
 
 Either route gives you HTTPS automatically.
 
-## 3. Making the enquiry form email you
+## 3. Making the enquiry form email you (5 minutes, free)
 
-The form tries mail delivery first, then falls back to a one-tap WhatsApp/email message, so an
-enquiry is never lost. To get the emails, turn on Cloudflare Email Routing — it is free and needs no
-password or API key:
+The form can email you automatically. Everything is built; it needs one key, and the key arrives by
+email. No account, no password, no card.
 
-1. Cloudflare dashboard → your domain → **Email** → **Email Routing** → Enable.
-2. Add `services.uniqueeducation@gmail.com` as a destination and click the verification link Google
-   sends you.
-3. Cloudflare → **Workers & Pages** → your site → **Settings** → **Bindings** → **Send email**.
-   Destination: `services.uniqueeducation@gmail.com`. Name the binding `EMAIL`.
-4. Add a plain variable `ENQUIRY_FROM` = `Academy <website@yourdomain>`.
-5. Open `yourdomain/api/health`. It should say `"mode":"email-routing"`. Then send a test enquiry.
+1. On your phone or laptop, open **web3forms.com**.
+2. In the box that asks for your email, type **services.uniqueeducation@gmail.com** and submit.
+3. Open the Gmail inbox (it is already logged in). Look for a mail from **Web3Forms** — subject
+   something like “Your Access Key”. If you do not see it, check Spam.
+4. Copy the **Access Key** from that email. It is a long string of letters and numbers.
+5. Paste it into the secure card in this chat — the one titled **WEB3FORMS_KEY**. Do not paste it
+   into a normal message, and do not send it by WhatsApp.
+6. Tell me it is done. I publish, then open `…/api/health`. It should read
+   `"mode":"web3forms"`, and a test enquiry should land in Gmail within a minute.
 
-Until step 5 is done, the form still works: it opens the written message in WhatsApp or email, so
-you receive the enquiry either way.
+That is the whole fix. The free plan covers 250 enquiries a month, which is far more than the
+academy will receive.
+
+**Later, when the domain is on Cloudflare:** the same form can switch to Cloudflare Email Routing,
+which has no monthly cap. Steps: Cloudflare → your domain → Email → Email Routing → Enable, add
+`services.uniqueeducation@gmail.com` as a destination, click the verification link Google sends,
+then Workers → Settings → Bindings → Send email → name it `EMAIL`. The Worker already prefers that
+route when it exists — nothing in the code changes.
+
+Until step 6 is finished, the form still works: it opens the written message in WhatsApp or email,
+so an enquiry is never lost.
 
 ## 4. Launch checklist
 
