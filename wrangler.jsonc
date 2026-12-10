@@ -1,0 +1,21 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "unique-education-academy",
+  "main": "worker/index.ts",
+  "compatibility_date": "2025-09-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application"
+  },
+  "vars": {
+    // Public institute inbox. Not a secret — it appears on the site.
+    // Change this when the final email address is confirmed.
+    "ENQUIRY_TO": "services.uniqueeducation@gmail.com"
+  },
+  "secrets": {
+    // Web3Forms key for the academy inbox. Entered once through the secure
+    // form; without it the form falls back to the WhatsApp/email handoff.
+    "required": ["WEB3FORMS_KEY"]
+  }
+}

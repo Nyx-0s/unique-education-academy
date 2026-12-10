@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+# Unique Education Academy, Bahadurgarh, Haryana
