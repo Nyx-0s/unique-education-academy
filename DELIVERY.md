@@ -42,26 +42,34 @@ When you have it, pick **one** of these two routes.
 2. Tap **+**, choose **Publish**, then **Publish site**.
 3. Send me the link. I will check it end to end and then connect your domain.
 
-### Route B — GitHub (already prepared, one command)
+### Route B — GitHub
 
-The project is a git repository with one clean commit, ready to push. On GitHub:
+Two situations, pick the one that matches.
 
-1. Open **github.com/new**. Name it `unique-education-academy`, keep it **Private** or Public as you
-   prefer, and do **not** tick “Add a README”.
-2. Copy the two commands GitHub shows under “push an existing repository”, then run them in the
-   folder from the ZIP — they look like:
+**A. You downloaded the ZIP (no history inside).** In the unzipped folder:
 
-   ```sh
-   git remote add origin https://github.com/YOUR-NAME/unique-education-academy.git
-   git push -u origin main
-   ```
+```sh
+git init -b main
+git config user.email "services.uniqueeducation@gmail.com"
+git config user.name "Unique Education Academy"
+git add -A
+git commit -m "Unique Education Academy website"
+git remote add origin https://github.com/YOUR-NAME/unique-education-academy.git
+git push -u origin main
+```
 
-   GitHub asks for a password: paste a **Personal Access Token** (GitHub → Settings → Developer
-   settings → Tokens (classic) → Generate new token → tick `repo`), not your account password.
-3. Deploy: Cloudflare → **Workers & Pages → Create → Connect to Git**, pick the repo. Build command
-   `bun run build`, output `dist`. Then **Settings → Bindings → Send email** and add
-   `WEB3FORMS_KEY` under Variables and Secrets, so the form keeps working.
-4. Add the domain under **Settings → Domains & Routes → Add custom domain**.
+If GitHub asks for a password, paste a **Personal Access Token** (GitHub → Settings → Developer
+settings → Tokens (classic) → Generate new token → tick `repo`), never the account password.
+
+If the push is rejected because the repository already has a README, run
+`git pull --rebase origin main` then push again.
+
+**B. Deploy from GitHub to Cloudflare.**
+
+1. Cloudflare → **Workers & Pages → Create → Connect to Git**, pick the repository.
+2. Build command `bun run build`, output directory `dist`.
+3. **Settings → Variables and Secrets** → add `WEB3FORMS_KEY` (secret) so the form keeps emailing.
+4. **Settings → Domains & Routes → Add custom domain** and enter your domain.
 
 Either route gives you HTTPS automatically.
 
