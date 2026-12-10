@@ -35,3 +35,6 @@ github-upload
 # Workspace internals
 .freecode
 .freecode-source-ready
+
+# Workspace agent notes (not part of the delivered project)
+AGENTS.md
