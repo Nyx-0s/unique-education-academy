@@ -39,7 +39,7 @@ When you have it, pick **one** of these two routes.
 ### Route A — publish from this workspace (fastest)
 
 1. Open the workspace panel at the top right.
-2. Tap **+**, choose **Publish**, then **Publish site**.
+2. Tap **+**, choose **Publish**, then **Update site** (the site already exists).
 3. Send me the link. I will check it end to end and then connect your domain.
 
 ### Route B — GitHub
