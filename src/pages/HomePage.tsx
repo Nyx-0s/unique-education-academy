@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import { Link } from "@tanstack/react-router";
 import { brand } from "../brand";
 import { commitments, method, pillars, stats, whyUs } from "../content/site";
-import { photos } from "../content/photos";
+import { homeCarousel, homeStrip, photos } from "../content/photos";
 import { ArrowUpRight } from "../components/Icons";
 import { ConsultationBand, HeroArt, SectionHead } from "../components/sections";
 import { PhotoCarousel } from "../components/Carousel";
@@ -145,15 +145,7 @@ export function HomePage() {
           action={{ label: "Open the gallery", to: "/gallery" }}
         />
         <PhotoCarousel
-          items={[
-            photos.lecture,
-            photos.classroom,
-            photos.library,
-            photos.lab,
-            photos.students,
-            photos.examHall,
-            photos.graduation,
-          ]}
+          items={homeCarousel.map((key) => photos[key])}
           label="Photographs from the academy's work"
         />
       </section>
@@ -220,7 +212,7 @@ export function HomePage() {
       </section>
 
       <section className="shell" style={{ paddingBottom: 0 }}>
-        <PhotoStrip items={[photos.teacher, photos.study, photos.airport]} />
+        <PhotoStrip items={homeStrip.map((key) => photos[key])} />
       </section>
 
       <section className="band-dark section">

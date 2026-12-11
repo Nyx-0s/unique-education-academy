@@ -19,6 +19,21 @@ import lecture from "../assets/photos/gal-lecture.webp";
 import library from "../assets/photos/gal-library.webp";
 import seminar from "../assets/photos/gal-seminar.webp";
 import study from "../assets/photos/gal-study.webp";
+import contactDesk from "../assets/photos/contact-desk.webp";
+import galAirport from "../assets/photos/gal-airport.webp";
+import galCampus from "../assets/photos/gal-campus.webp";
+import galHostel from "../assets/photos/gal-hostel.webp";
+import galMentor from "../assets/photos/gal-mentor.webp";
+import galProcession from "../assets/photos/gal-procession.webp";
+import galSchoolkids from "../assets/photos/gal-schoolkids.webp";
+import homeCampus from "../assets/photos/home-campus.webp";
+import homeCaps from "../assets/photos/home-caps.webp";
+import homeCivic from "../assets/photos/home-civic.webp";
+import homeCorridor from "../assets/photos/home-corridor.webp";
+import homeCounsel from "../assets/photos/home-counsel.webp";
+import homeDesk from "../assets/photos/home-desk.webp";
+import homeShelves from "../assets/photos/home-shelves.webp";
+import homeStacks from "../assets/photos/home-stacks.webp";
 
 export type Photo = {
   src: string;
@@ -297,40 +312,226 @@ export const photos = {
     licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
     source: commons("Blick vom Kaiserdom über Frankfurt zur Skyline.jpg"),
   },
+  homeCampus: {
+    src: homeCampus,
+    width: 1400,
+    height: 700,
+    alt: "The Vikramshila building at an Indian Institute of Technology campus, with lawns and a tree in front",
+    caption: "A campus morning at IIT Kharagpur.",
+    title: "Vikramshila Building, IIT Kharagpur",
+    author: "Biswarup Ganguly",
+    licence: "CC BY 3.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/3.0/",
+    source: commons("Vikramshila Building - Srinivasa Ramanujan Complex - Indian Institute of Technology - Kharagpur - West Midnapore 2015-01-24 5062.JPG"),
+  },
+  homeCaps: {
+    src: homeCaps,
+    width: 1400,
+    height: 910,
+    alt: "Graduates in gowns throwing their caps into the air at a ceremony",
+    caption: "The day the file closes.",
+    title: "MBA graduation ceremony",
+    author: "Sbmt",
+    licence: "CC BY-SA 3.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+    source: commons("MBA graduation ceremony, June 2008.JPG"),
+  },
+  homeCivic: {
+    src: homeCivic,
+    width: 1400,
+    height: 1050,
+    alt: "The Indian Parliament building in New Delhi lit up at night",
+    caption: "Public service, from the ground up.",
+    title: "Indian Parliament at night",
+    author: "Sidheeq",
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+    source: commons("Indian Parliament Building, a night view.jpg"),
+  },
+  homeStacks: {
+    src: homeStacks,
+    width: 1200,
+    height: 798,
+    alt: "Rows of tall bookshelves in a public library reading room",
+    caption: "Reference sections still decide results.",
+    title: "Tokai City Central Library",
+    author: "Asturio Cantabrio",
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+    source: commons("Tokai City Central Library bookshelves ac (2).jpg"),
+  },
+  homeShelves: {
+    src: homeShelves,
+    width: 1200,
+    height: 900,
+    alt: "Shelves lined with books in a university library",
+    caption: "The quietest room in the building.",
+    title: "Bookshelves, Suzzallo Library",
+    author: "Guywelch2000",
+    licence: "CC BY 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/4.0/",
+    source: commons("Bookshelves Suzzallo Allen Library University of Washington Seattle Washington.jpg"),
+  },
+  homeCounsel: {
+    src: homeCounsel,
+    width: 900,
+    height: 600,
+    alt: "A teacher sitting beside a child to help with classwork",
+    caption: "One to one is how a weak subject is fixed.",
+    title: "A teacher helping a student",
+    author: "DFID",
+    licence: "CC BY 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/2.0/",
+    source: commons("A Lebanese teacher lends a hand to Syrian children in Zaatari, Jordan. (15682610544).jpg"),
+  },
+  homeCorridor: {
+    src: homeCorridor,
+    width: 900,
+    height: 600,
+    alt: "Students walking and talking in a college corridor during a break",
+    caption: "Between two lectures.",
+    title: "Students in a college corridor",
+    author: "Nazareth College",
+    licence: "CC BY 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/2.0/",
+    source: commons("Midnight Breakfast 2015 (17276023276).jpg"),
+  },
+  homeDesk: {
+    src: homeDesk,
+    width: 900,
+    height: 600,
+    alt: "A notebook, pens and reading glasses laid out on a wooden desk",
+    caption: "The desk at eleven at night.",
+    title: "Desk with notebook and pens",
+    author: "Shixart1985",
+    licence: "CC BY 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/2.0/",
+    source: commons("Desk with notebook pens and glasses.jpg"),
+  },
+  desk: {
+    src: contactDesk,
+    width: 1000,
+    height: 666,
+    alt: "A quiet reception desk with chairs and a side table",
+    caption: "The front desk at the academy. Appointments, not queues.",
+    title: "Reception desks",
+    author: "Basile Morin",
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+    source: commons("Reception desks of Amantaka luxury Resort & Hotel in Luang Prabang Laos.jpg"),
+  },
+  schoolkids: {
+    src: galSchoolkids,
+    width: 1000,
+    height: 528,
+    alt: "School students seated in rows at a digital learning event in New Delhi",
+    caption: "Students at a digital learning launch, New Delhi.",
+    title: "Students at a digital learning event",
+    author: "Vice President's Secretariat",
+    licence: "GODL-India",
+    licenceUrl: "https://commons.wikimedia.org/wiki/Template:GODL-India",
+    source: commons("M. Venkaiah Naidu with the Students at an event to launch 100 Digital Learning Centres.jpg"),
+  },
+  mentor: {
+    src: galMentor,
+    width: 1000,
+    height: 750,
+    alt: "A professor working with research students in a plant ecology laboratory",
+    caption: "A supervisor and research students in the lab.",
+    title: "Plant Ecology Lab",
+    author: "Ambujmishra89",
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+    source: commons("Prof Satish Chandra Garkoti with his students in his Plant Ecology Lab.jpg"),
+  },
+  jnu: {
+    src: galCampus,
+    width: 1000,
+    height: 750,
+    alt: "A university campus building fronted by trees and a paved walkway",
+    caption: "The Jawaharlal Nehru University campus.",
+    title: "JNU campus",
+    author: "The social view",
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+    source: commons("JNU campus (24729).jpg"),
+  },
+  hostel: {
+    src: galHostel,
+    width: 1000,
+    height: 368,
+    alt: "A long heritage hostel building with arched verandas at Banaras Hindu University",
+    caption: "Birla Hostel, Banaras Hindu University.",
+    title: "Birla Hostel, BHU",
+    author: "Kuber Patel, Rosehub",
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+    source: commons("Birla Hostel, BHU.jpg"),
+  },
+  procession: {
+    src: galProcession,
+    width: 1000,
+    height: 664,
+    alt: "Graduates in gowns and hoods processing through a hall at convocation",
+    caption: "The academic procession at convocation.",
+    title: "Convocation procession",
+    author: "University of the Fraser Valley",
+    licence: "CC BY 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/2.0/",
+    source: commons("Convo UFV - June 14-12 (7397422632).jpg"),
+  },
+  terminal: {
+    src: galAirport,
+    width: 1000,
+    height: 666,
+    alt: "The check-in hall inside Terminal 3 at Indira Gandhi International Airport",
+    caption: "Terminal 3, Indira Gandhi International Airport.",
+    title: "Terminal 3 Interior, IGI Airport",
+    author: "Biswarup Ganguly",
+    licence: "CC BY 3.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/3.0/",
+    source: commons("Terminal 3 Interior - Indira Gandhi International Airport - New Delhi.jpg"),
+  },
 } satisfies Record<string, Photo>;
 
 export type PhotoKey = keyof typeof photos;
 
-/** Curated spread for the homepage carousel and the gallery wall. */
-export const gallerySet: PhotoKey[] = [
-  "lecture",
-  "library",
-  "study",
-  "classroom",
-  "lab",
-  "students",
-  "seminar",
-  "teacher",
-  "graduation",
-  "examHall",
-  "passport",
-  "airport",
+/**
+ * Every photograph appears exactly once across the site. These sets are
+ * page-scoped, never shared, so no image repeats between pages or between a
+ * page's carousel and its own wall.
+ */
+
+/** Homepage carousel — the five scenes that carry the first screen. */
+export const homeCarousel: PhotoKey[] = [
+  "homeCampus",
+  "homeCaps",
+  "homeCivic",
+  "homeStacks",
+  "homeShelves",
 ];
 
+/** Homepage strip, below the commitments section. */
+export const homeStrip: PhotoKey[] = ["homeCounsel", "homeCorridor", "homeDesk"];
+
+/** Gallery carousel — the four photographs that open the gallery. */
+export const galleryCarousel: PhotoKey[] = ["library", "graduation", "lab", "lecture"];
+
+/** Gallery wall, grouped so each row reads as one idea. */
 export const galleryGroups: { key: string; label: string; items: PhotoKey[] }[] = [
   {
     key: "learning",
     label: "Teaching & learning",
-    items: ["classroom", "lecture", "teacher", "students", "lab", "seminar"],
+    items: ["schoolkids", "mentor"],
   },
   {
-    key: "study",
-    label: "Study & campus",
-    items: ["library", "study", "graduation"],
+    key: "campus",
+    label: "Campus life",
+    items: ["jnu", "hostel"],
   },
   {
     key: "journey",
-    label: "The journey abroad",
-    items: ["passport", "airport", "gate", "examHall"],
+    label: "The journey",
+    items: ["procession", "terminal"],
   },
 ];

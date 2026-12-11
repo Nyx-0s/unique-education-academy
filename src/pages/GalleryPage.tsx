@@ -1,4 +1,4 @@
-import { photos, galleryGroups, gallerySet } from "../content/photos";
+import { galleryCarousel, galleryGroups, photos } from "../content/photos";
 import { PhotoCarousel } from "../components/Carousel";
 import { GalleryTile, PhotoCredits } from "../components/Photo";
 import { ConsultationBand, PageHero, SectionHead } from "../components/sections";
@@ -9,7 +9,10 @@ const sections = galleryGroups.map((group) => ({
   photos: group.items.map((key) => photos[key]),
 }));
 
-const used = sections.flatMap((group) => group.photos);
+const used = [
+  ...galleryCarousel.map((key) => photos[key]),
+  ...sections.flatMap((group) => group.photos),
+];
 
 export function GalleryPage() {
   usePageMeta(
@@ -32,7 +35,7 @@ export function GalleryPage() {
 
       <section className="shell">
         <div className="photo-lead">
-          <PhotoCarousel items={gallerySet.map((key) => photos[key])} label="Photographs from the academy's work" />
+          <PhotoCarousel items={galleryCarousel.map((key) => photos[key])} label="Photographs from the academy's work" />
         </div>
       </section>
 
@@ -46,7 +49,7 @@ export function GalleryPage() {
                   <>
                     Where the teaching <em>actually happens.</em>
                   </>
-                ) : group.key === "study" ? (
+                ) : group.key === "campus" ? (
                   <>
                     Rooms built for <em>long hours.</em>
                   </>
@@ -60,12 +63,12 @@ export function GalleryPage() {
             side={
               group.key === "learning"
                 ? "Small batches, a teacher at the board, and students who are asked questions rather than read to."
-                : group.key === "study"
-                  ? "Reading rooms, laboratories and convocation days — the ordinary furniture of an academic year."
-                  : "Passports, departures and examination halls. The stages every applicant passes through."
+                : group.key === "campus"
+                  ? "Hostels, lawns and departmental buildings — the ordinary furniture of an academic year."
+                  : "Passports, departures and convocation days. The stages every applicant passes through."
             }
           />
-          <div className="tile-grid">
+          <div className="tile-grid tile-grid--pair">
             {group.photos.map((photo, i) => (
               <Reveal key={photo.src} delay={i * 40} className="tile-grid__cell">
                 <GalleryTile photo={photo} tall={i === 0} />

@@ -239,7 +239,7 @@ export function ContactPage() {
         <div className="visit-band">
           <ContactMap />
           <Figure
-            photo={photos.advice}
+            photo={photos.desk}
             className="visit-band__photo"
           />
           <div className="visit-band__note">

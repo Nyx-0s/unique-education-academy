@@ -9,8 +9,8 @@ Everything on the site is finished. This sheet is the short version for launch d
 - Nine pages: Home, Education, Immigration, Exams, Study Destinations, Language Lab, Gallery,
   Contact Us — plus About and a styled 404 page. The header carries a **More** menu; the phone tab
   bar and the footer list every page.
-- 21 licensed photographs (Wikimedia Commons and StockSnap), self-hosted, with the author and licence
-  credited on each page. A photo carousel on the homepage and in the gallery moves with arrows, dots,
+- 36 licensed photographs, all self-hosted. No photograph is reused anywhere: each appears once, on
+  one page only, with its author and licence credited at the foot of that page. A photo carousel on the homepage and in the gallery moves with arrows, dots,
   drag and the arrow keys, and pauses when someone hovers it.
 - Hover treatment on every photograph: a slow zoom and a soft veil, switched off on touch screens.
 - A drawn street map of the academy on the Contact page next to the real Google pin, plus a
