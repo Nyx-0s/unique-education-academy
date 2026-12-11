@@ -160,7 +160,7 @@ export const photos = {
     title: "IPS Passing Out Parade, Hyderabad 2017",
     author: "Ministry of Home Affairs",
     licence: "GODL-India",
-    licenceUrl: "https://data.gov.in/sites/default/files/Gazette_Notification_OGDL.pdf",
+    licenceUrl: "https://commons.wikimedia.org/wiki/Template:GODL-India",
     source: commons(
       "The Union Home Minister, Shri Rajnath Singh addressing at the Passing Out Parade of IPS Probationers, at Sardar Vallabhbhai Patel National Police Academy, in Hyderabad on October 30, 2017.jpg",
     ),
@@ -187,7 +187,7 @@ export const photos = {
     author: "Biswarup Ganguly",
     licence: "CC BY 3.0",
     licenceUrl: "https://creativecommons.org/licenses/by/3.0/",
-    source: commons("Ayan Choudhury - Wikipedia Lecture - Bhaskaracharya Hall - Indian Institute of Science.jpg"),
+    source: commons("Ayan Choudhury - Wikipedia Lecture - Bhaskaracharya Hall - Indian Institute of Technology - Kharagpur - West Midnapore 2015-01-24 5029.JPG"),
   },
   lab: {
     src: lab,
@@ -247,7 +247,7 @@ export const photos = {
     author: "Biswarup Ganguly",
     licence: "CC BY 3.0",
     licenceUrl: "https://creativecommons.org/licenses/by/3.0/",
-    source: commons("Audience - Saroj Ghose Address - Strategic Transformations - Museums in 21st Century.jpg"),
+    source: commons("Audience - Saroj Ghose Address - Strategic Transformations - Museums in 21st Century - International Conference and Seminar - Kolkata 2014-02-14 3017.JPG"),
   },
   toronto: {
     src: toronto,

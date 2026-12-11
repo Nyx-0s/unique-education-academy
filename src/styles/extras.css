@@ -623,7 +623,7 @@
 /* --- Contact visit band -------------------------------------- */
 .visit-band {
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
   grid-template-rows: auto auto;
   gap: clamp(1rem, 2.4vw, 1.8rem);
   align-items: stretch;
@@ -632,13 +632,15 @@
 .map-card {
   display: flex;
   flex-direction: column;
-  align-self: start;
+  height: 100%;
   border: 1px solid var(--line);
   background: var(--paper-raised);
 }
 
 .map-card__art {
   position: relative;
+  flex: 1 1 auto;
+  min-height: 240px;
   color: var(--ink);
   overflow: hidden;
 }
@@ -646,7 +648,7 @@
 .map-card__art svg {
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
 }
 
 .map-card__street {
@@ -700,9 +702,20 @@
   grid-row: 1;
 }
 
+.visit-band__photo {
+  position: relative;
+  min-width: 0;
+  min-height: 280px;
+}
+
+/* The map card sets the row height; the photograph fills it without ever
+   sizing its own width from that height (which pushed the grid wide). */
 .visit-band__photo .photo__frame {
-  aspect-ratio: 4 / 3;
+  position: absolute;
+  inset: 0;
+  aspect-ratio: auto;
   height: auto;
+  width: auto;
 }
 
 .visit-band__photo .photo__cap {
@@ -767,6 +780,11 @@
   .visit-band__note {
     grid-column: 1;
     grid-row: auto;
+  }
+
+  .visit-band__photo {
+    aspect-ratio: 4 / 3;
+    min-height: 0;
   }
 
   .visit-band__note {

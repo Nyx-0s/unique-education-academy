@@ -12,7 +12,7 @@ export function ContactMap({ className = "" }: { className?: string }) {
   return (
     <aside className={`map-card ${className}`.trim()}>
       <div className="map-card__art" aria-hidden="true">
-        <svg viewBox="0 0 520 340" role="presentation">
+        <svg viewBox="0 0 520 340" preserveAspectRatio="xMidYMid slice" role="presentation">
           <defs>
             <pattern id="mapgrid" width="26" height="26" patternUnits="userSpaceOnUse">
               <path d="M26 0H0v26" fill="none" stroke="currentColor" strokeWidth="0.6" opacity="0.22" />
