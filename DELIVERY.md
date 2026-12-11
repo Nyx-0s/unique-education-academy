@@ -6,8 +6,15 @@ Everything on the site is finished. This sheet is the short version for launch d
 
 ## 1. What is ready
 
-- Five pages: Home, Education, Immigration, Exam Preparation, Contact Us — plus About and a styled
-  404 page.
+- Nine pages: Home, Education, Immigration, Exams, Study Destinations, Language Lab, Gallery,
+  Contact Us — plus About and a styled 404 page. The header carries a **More** menu; the phone tab
+  bar and the footer list every page.
+- 21 licensed photographs (Wikimedia Commons and StockSnap), self-hosted, with the author and licence
+  credited on each page. A photo carousel on the homepage and in the gallery moves with arrows, dots,
+  drag and the arrow keys, and pauses when someone hovers it.
+- Hover treatment on every photograph: a slow zoom and a soft veil, switched off on touch screens.
+- A drawn street map of the academy on the Contact page next to the real Google pin, plus a
+  “before you visit” checklist.
 - Your gold seal logo in the header, the preloader, the browser tab and the share card.
 - Real contact details everywhere: `+91 72067 60024`, `+91 99919 74131`,
   `services.uniqueeducation@gmail.com`, Main Delhi–Rohtak Road, near Hanuman Mandir, Jakhauda,
@@ -15,26 +22,25 @@ Everything on the site is finished. This sheet is the short version for launch d
 - Instagram and YouTube in the header (desktop), the footer and the Contact page.
 - A live Google Map pinned to **28.7281773, 76.8543066** with “Get directions”.
 - An enquiry form that emails the academy, with a one-tap WhatsApp fallback.
-- Tested from 320px phones to 1440px desktops: no sideways scrolling, no console errors, and
-  scrolling stays at 60 fps even on a slowed-down phone.
+- Tested from 320px phones to 1440px desktops: no sideways scrolling, no console errors, and every
+  internal link resolves. All external links (Commons sources, licence deeds, Instagram, YouTube,
+  directions) were checked.
 
 Nothing in the copy claims a founding year, a success rate or a destination-country count. Those can
 be added later, once you have the numbers.
 
-## 2. The site is live — now the domain
+## 2. The site is live — connect the domain
 
-The site is published and working at:
+The domain **uniqueeducationacademy.in** is bought. KYC is the next step, then DNS. The site is
+published and working at:
 
 **https://s-prod-cfe61f21-5e69-41dd-bbb2-806de3752dfc.freecode.page**
 
-That address is fine for reviews and for sharing today. A domain is still needed for a professional
-link, and both steps need you at the keyboard for about ten minutes.
+That address is fine for reviews and for sharing today.
 
-**Buy the domain** at any registrar (Namecheap, GoDaddy, Hostinger, Cloudflare). A `.in` or `.com`
-in the academy’s name is ideal — for example `uniqueeducationacademy.in`. Avoid hyphens and numbers
-if you can.
-
-When you have it, pick **one** of these two routes.
+**Domain status:** bought, KYC next, then the registrar’s DNS panel. When KYC clears, send the
+registrar name and I will give you the two DNS records to paste (or the Cloudflare nameservers, if
+you move the domain there). Pick **one** of these two routes for the site itself.
 
 ### Route A — publish from this workspace (fastest)
 
@@ -102,8 +108,9 @@ so an enquiry is never lost.
 
 ## 4. Launch checklist
 
-- [ ] Domain bought and pointing at the site (HTTPS padlock visible).
-- [ ] Home, Education, Immigration, Exams, Contact all open, on desktop and on a phone.
+- [ ] Domain KYC done and DNS pointing at the site (HTTPS padlock visible).
+- [ ] All nine pages open, on desktop and on a phone.
+- [ ] Photographs load and the credits at the foot of each page open their source.
 - [ ] Phone links dial, email link opens the mail app, map opens the exact pin.
 - [ ] Instagram and YouTube links open the right profiles.
 - [ ] `yourdomain/api/health` shows `email-routing`; one test enquiry received.
