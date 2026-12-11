@@ -2,8 +2,11 @@ import type { CSSProperties } from "react";
 import { Link } from "@tanstack/react-router";
 import { brand } from "../brand";
 import { commitments, method, pillars, stats, whyUs } from "../content/site";
+import { photos } from "../content/photos";
 import { ArrowUpRight } from "../components/Icons";
 import { ConsultationBand, HeroArt, SectionHead } from "../components/sections";
+import { PhotoCarousel } from "../components/Carousel";
+import { PhotoStrip } from "../components/Photo";
 import { Counter, Reveal, usePageMeta } from "../components/primitives";
 
 const marquee = [
@@ -130,6 +133,31 @@ export function HomePage() {
         </div>
       </section>
 
+      <section className="section shell" style={{ paddingTop: 0 }}>
+        <SectionHead
+          eyebrow="Inside the academy"
+          title={
+            <>
+              The work, <em>up close.</em>
+            </>
+          }
+          side="Teaching rooms, reading halls, laboratories and the departure lounge. A look at the places this work actually happens in."
+          action={{ label: "Open the gallery", to: "/gallery" }}
+        />
+        <PhotoCarousel
+          items={[
+            photos.lecture,
+            photos.classroom,
+            photos.library,
+            photos.lab,
+            photos.students,
+            photos.examHall,
+            photos.graduation,
+          ]}
+          label="Photographs from the academy's work"
+        />
+      </section>
+
       <section className="section--tight">
         <div className="shell">
           <div className="stats">
@@ -189,6 +217,10 @@ export function HomePage() {
             </Reveal>
           ))}
         </div>
+      </section>
+
+      <section className="shell" style={{ paddingBottom: 0 }}>
+        <PhotoStrip items={[photos.teacher, photos.study, photos.airport]} />
       </section>
 
       <section className="band-dark section">

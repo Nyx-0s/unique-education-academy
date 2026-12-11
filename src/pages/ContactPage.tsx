@@ -5,6 +5,9 @@ import { ArrowUpRight, Check } from "../components/Icons";
 import { PageHero, SectionHead } from "../components/sections";
 import { Reveal, usePageMeta } from "../components/primitives";
 import { Faq } from "../components/Faq";
+import { ContactMap } from "../components/Graphics";
+import { Figure } from "../components/Photo";
+import { photos } from "../content/photos";
 
 type FormValues = {
   name: string;
@@ -228,6 +231,28 @@ export function ContactPage() {
               )}
             </div>
             <span className="contact-card__note">Updates on intakes and deadlines</span>
+          </div>
+        </div>
+      </section>
+
+      <section className="shell" style={{ paddingTop: "clamp(2rem,4vw,3rem)" }}>
+        <div className="visit-band">
+          <ContactMap />
+          <Figure
+            photo={photos.advice}
+            className="visit-band__photo"
+          />
+          <div className="visit-band__note">
+            <p className="eyebrow eyebrow--plain">Before you visit</p>
+            <p>
+              Bring your last marksheet, a photo ID and any visa or test documents already in hand.
+              A first consultation takes about forty-five minutes and costs nothing.
+            </p>
+            <ul>
+              <li>Marksheets and certificates</li>
+              <li>Passport, if you hold one</li>
+              <li>Language score, if already taken</li>
+            </ul>
           </div>
         </div>
       </section>

@@ -16,6 +16,9 @@ import { ExamsPage } from "./pages/ExamsPage";
 import { ContactPage } from "./pages/ContactPage";
 import { AboutPage } from "./pages/AboutPage";
 import { NotFoundPage } from "./pages/NotFoundPage";
+import { GalleryPage } from "./pages/GalleryPage";
+import { DestinationsPage } from "./pages/DestinationsPage";
+import { LanguagePage } from "./pages/LanguagePage";
 
 function SiteLayout() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
@@ -81,6 +84,24 @@ const aboutRoute = createRoute({
   component: AboutPage,
 });
 
+const galleryRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/gallery",
+  component: GalleryPage,
+});
+
+const destinationsRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/destinations",
+  component: DestinationsPage,
+});
+
+const languageRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/language",
+  component: LanguagePage,
+});
+
 const routeTree = rootRoute.addChildren([
   indexRoute,
   educationRoute,
@@ -88,6 +109,9 @@ const routeTree = rootRoute.addChildren([
   examsRoute,
   contactRoute,
   aboutRoute,
+  galleryRoute,
+  destinationsRoute,
+  languageRoute,
 ]);
 
 export const router = createRouter({

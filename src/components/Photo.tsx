@@ -59,6 +59,32 @@ export function PhotoStrip({ items, className = "" }: { items: Photo[]; classNam
 }
 
 /**
+ * A gallery tile: the photograph, a hover veil and the caption beneath.
+ * The whole tile is a figure — no dead link, nothing to mis-click.
+ */
+export function GalleryTile({ photo, tall = false }: { photo: Photo; tall?: boolean }) {
+  return (
+    <figure className={`tile ${tall ? "tile--tall" : ""}`.trim()}>
+      <div className="tile__frame">
+        <img
+          src={photo.src}
+          width={photo.width}
+          height={photo.height}
+          alt={photo.alt}
+          loading="lazy"
+          decoding="async"
+        />
+        <span className="tile__veil" aria-hidden="true" />
+      </div>
+      <figcaption className="tile__cap">
+        <span>{photo.caption}</span>
+        <span className="tile__meta">{photo.licence}</span>
+      </figcaption>
+    </figure>
+  );
+}
+
+/**
  * Attribution for the photographs above. CC BY and CC BY-SA both require the
  * author, the licence and a link to the source, so this stays visible.
  */

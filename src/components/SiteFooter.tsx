@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { brand, nav } from "../brand";
+import { allPages, brand } from "../brand";
 
 export function SiteFooter() {
   const { contact, socials } = brand;
@@ -25,14 +25,11 @@ export function SiteFooter() {
             <div className="foot-col">
               <h4>Explore</h4>
               <ul>
-                {nav.map((item) => (
+                {allPages.map((item) => (
                   <li key={item.to}>
                     <Link to={item.to}>{item.label}</Link>
                   </li>
                 ))}
-                <li>
-                  <Link to="/about">About the academy</Link>
-                </li>
               </ul>
             </div>
             <div className="foot-col">
@@ -48,10 +45,13 @@ export function SiteFooter() {
                   <Link to="/immigration">Study & work visas</Link>
                 </li>
                 <li>
-                  <Link to="/immigration">IELTS & PTE</Link>
+                  <Link to="/language">IELTS & PTE preparation</Link>
                 </li>
                 <li>
                   <Link to="/exams">Government exams</Link>
+                </li>
+                <li>
+                  <Link to="/destinations">Study destinations</Link>
                 </li>
               </ul>
             </div>

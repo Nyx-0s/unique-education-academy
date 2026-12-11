@@ -9,6 +9,16 @@ import examHall from "../assets/photos/exam-hall.webp";
 import examOfficers from "../assets/photos/exam-officers.webp";
 import examPhysical from "../assets/photos/exam-physical.webp";
 import examRailway from "../assets/photos/exam-railway.webp";
+import frankfurt from "../assets/photos/dest-frankfurt.webp";
+import london from "../assets/photos/dest-london.webp";
+import sydney from "../assets/photos/dest-sydney.webp";
+import toronto from "../assets/photos/dest-toronto.webp";
+import graduation from "../assets/photos/gal-graduation.webp";
+import lab from "../assets/photos/gal-lab.webp";
+import lecture from "../assets/photos/gal-lecture.webp";
+import library from "../assets/photos/gal-library.webp";
+import seminar from "../assets/photos/gal-seminar.webp";
+import study from "../assets/photos/gal-study.webp";
 
 export type Photo = {
   src: string;
@@ -167,6 +177,160 @@ export const photos = {
     licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0/",
     source: commons("Platform - Mandaveli Commuter Railway Station - Chennai, India (6090402229).jpg"),
   },
+  lecture: {
+    src: lecture,
+    width: 1200,
+    height: 798,
+    alt: "A speaker addressing a full lecture hall from the stage",
+    caption: "A lecture at the Indian Institute of Science, Bengaluru.",
+    title: "Wikipedia lecture, Bhaskaracharya Hall",
+    author: "Biswarup Ganguly",
+    licence: "CC BY 3.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/3.0/",
+    source: commons("Ayan Choudhury - Wikipedia Lecture - Bhaskaracharya Hall - Indian Institute of Science.jpg"),
+  },
+  lab: {
+    src: lab,
+    width: 1200,
+    height: 540,
+    alt: "Rows of desktop computers in a college computer laboratory",
+    caption: "A computer laboratory. Digital access matters more each admission cycle.",
+    title: "Computer lab at VGDC",
+    author: "A Anesh",
+    licence: "CC0 1.0",
+    licenceUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+    source: commons("Computer lab at vgdc.jpg"),
+  },
+  library: {
+    src: library,
+    width: 1200,
+    height: 800,
+    alt: "A long reading room with readers seated at tables under high ceilings",
+    caption: "The reading room at Rammohun Library. Reading rooms still do the work.",
+    title: "Rammohun Library reading room",
+    author: "Sumitsurai",
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+    source: commons("Rammohun Library and Free Reading Room - Main Reading Room (2).jpg"),
+  },
+  study: {
+    src: study,
+    width: 1200,
+    height: 800,
+    alt: "Students seated at long tables in a library reading hall",
+    caption: "A reading hall in the weeks before an examination.",
+    title: "Library reading hall",
+    author: "Deepak Singhanwal",
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+    source: commons("Library reading hall.jpg"),
+  },
+  graduation: {
+    src: graduation,
+    width: 1200,
+    height: 800,
+    alt: "Graduates in gowns celebrating at a convocation ceremony",
+    caption: "Convocation day. One file closes and the next stage begins.",
+    title: "Himalayan University convocation",
+    author: "Pancyadams",
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+    source: commons("Students Celebrate Himalayan University Convocation.jpg"),
+  },
+  seminar: {
+    src: seminar,
+    width: 1200,
+    height: 796,
+    alt: "An audience seated at a seminar, listening to a speaker",
+    caption: "A seminar in session. Parents get the same briefing before a file opens.",
+    title: "Seminar audience",
+    author: "Biswarup Ganguly",
+    licence: "CC BY 3.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/3.0/",
+    source: commons("Audience - Saroj Ghose Address - Strategic Transformations - Museums in 21st Century.jpg"),
+  },
+  toronto: {
+    src: toronto,
+    width: 1200,
+    height: 750,
+    alt: "The Toronto skyline seen across the harbour",
+    caption: "Toronto, Ontario",
+    title: "Toronto skyline",
+    author: "Martin St-Amant",
+    licence: "CC BY-SA 3.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+    source: commons("122 - Toronto - Septembre 2009.jpg"),
+  },
+  london: {
+    src: london,
+    width: 1100,
+    height: 540,
+    alt: "The London skyline along the Thames, seen from Waterloo Bridge",
+    caption: "London, England",
+    title: "London skyline from Waterloo Bridge",
+    author: "Diliff",
+    licence: "CC BY-SA 3.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+    source: commons("London Skyline from Waterloo Bridge, London, UK - Diliff.jpg"),
+  },
+  sydney: {
+    src: sydney,
+    width: 1100,
+    height: 434,
+    alt: "The Sydney Opera House and Harbour Bridge at dusk",
+    caption: "Sydney, New South Wales",
+    title: "Sydney Opera House and Harbour Bridge",
+    author: "Benh Lieu Song",
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+    source: commons("Sydney Opera House and Harbour Bridge Dusk (3) 2019-06-21.jpg"),
+  },
+  frankfurt: {
+    src: frankfurt,
+    width: 1100,
+    height: 484,
+    alt: "The Frankfurt skyline seen across the rooftops of the old town",
+    caption: "Frankfurt, Hesse",
+    title: "Frankfurt skyline",
+    author: "Jörg Braukmann",
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+    source: commons("Blick vom Kaiserdom über Frankfurt zur Skyline.jpg"),
+  },
 } satisfies Record<string, Photo>;
 
 export type PhotoKey = keyof typeof photos;
+
+/** Curated spread for the homepage carousel and the gallery wall. */
+export const gallerySet: PhotoKey[] = [
+  "lecture",
+  "library",
+  "study",
+  "classroom",
+  "lab",
+  "students",
+  "seminar",
+  "teacher",
+  "graduation",
+  "examHall",
+  "passport",
+  "airport",
+];
+
+export const galleryGroups: { key: string; label: string; items: PhotoKey[] }[] = [
+  {
+    key: "learning",
+    label: "Teaching & learning",
+    items: ["classroom", "lecture", "teacher", "students", "lab", "seminar"],
+  },
+  {
+    key: "study",
+    label: "Study & campus",
+    items: ["library", "study", "graduation"],
+  },
+  {
+    key: "journey",
+    label: "The journey abroad",
+    items: ["passport", "airport", "gate", "examHall"],
+  },
+];

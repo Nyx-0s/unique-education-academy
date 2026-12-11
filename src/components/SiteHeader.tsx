@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { brand, nav } from "../brand";
+import { allPages, brand, menu, nav } from "../brand";
 import { ArrowUpRight, BrandMark, Instagram, Phone, YouTube } from "./Icons";
 
 const socialIcon = {
@@ -11,6 +11,26 @@ const socialIcon = {
 export function SiteHeader() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const [scrolled, setScrolled] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
+  const moreRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => setMoreOpen(false), [pathname]);
+
+  useEffect(() => {
+    if (!moreOpen) return;
+    const onPointer = (e: PointerEvent) => {
+      if (!moreRef.current?.contains(e.target as Node)) setMoreOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMoreOpen(false);
+    };
+    document.addEventListener("pointerdown", onPointer);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onPointer);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [moreOpen]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -49,6 +69,33 @@ export function SiteHeader() {
                 {item.label}
               </Link>
             ))}
+
+            <div className={`nav-more ${moreOpen ? "is-open" : ""}`.trim()} ref={moreRef}>
+              <button
+                type="button"
+                className={`nav__link nav-more__trigger ${menu.some((m) => isActive(m.to)) ? "is-active" : ""}`.trim()}
+                aria-expanded={moreOpen}
+                aria-controls="more-menu"
+                onClick={() => setMoreOpen((v) => !v)}
+              >
+                More
+                <svg width="9" height="6" viewBox="0 0 9 6" aria-hidden="true">
+                  <path d="M1 1l3.5 3.5L8 1" fill="none" stroke="currentColor" strokeWidth="1.3" />
+                </svg>
+              </button>
+              <div className="nav-more__panel" id="more-menu" hidden={!moreOpen}>
+                <ul>
+                  {menu.map((item) => (
+                    <li key={item.to}>
+                      <Link to={item.to} className="nav-more__item">
+                        <span>{item.label}</span>
+                        <em>{item.note}</em>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
           </nav>
 
           <div className="head-actions">
@@ -87,14 +134,14 @@ export function SiteHeader() {
       <div className="tabbar-wrap">
         <div className="shell tabbar-shell">
           <nav className="tabbar" aria-label="Sections">
-            {nav.map((item) => (
+            {allPages.map((item) => (
               <Link
                 key={item.to}
                 to={item.to}
                 className={`tabbar__link ${isActive(item.to) ? "is-active" : ""}`.trim()}
                 aria-current={isActive(item.to) ? "page" : undefined}
               >
-                {item.label}
+                {item.short}
               </Link>
             ))}
           </nav>

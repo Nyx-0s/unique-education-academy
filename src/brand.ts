@@ -91,9 +91,30 @@ export const brand = {
 export type Brand = typeof brand;
 
 export const nav = [
-  { label: "Home", to: "/" },
-  { label: "Education", to: "/education" },
-  { label: "Immigration", to: "/immigration" },
-  { label: "Exam Preparation", to: "/exams" },
-  { label: "Contact Us", to: "/contact" },
+  { label: "Home", short: "Home", to: "/" },
+  { label: "Education", short: "Education", to: "/education" },
+  { label: "Immigration", short: "Immigration", to: "/immigration" },
+  { label: "Exams", short: "Exams", to: "/exams" },
+  { label: "Contact Us", short: "Contact", to: "/contact" },
+] as const;
+
+/** Secondary pages, grouped behind the header's More menu. */
+export const menu = [
+  { label: "Study destinations", short: "Destinations", to: "/destinations", note: "18 countries" },
+  { label: "Language lab", short: "Language", to: "/language", note: "IELTS · PTE" },
+  { label: "Gallery", short: "Gallery", to: "/gallery", note: "Inside the academy" },
+  { label: "About the academy", short: "About", to: "/about", note: "How we work" },
+] as const;
+
+/** Every page, in reading order — used by the mobile tab bar and footer. */
+export const allPages = [
+  nav[0],
+  nav[1],
+  nav[2],
+  nav[3],
+  menu[0],
+  menu[1],
+  menu[2],
+  nav[4],
+  menu[3],
 ] as const;
