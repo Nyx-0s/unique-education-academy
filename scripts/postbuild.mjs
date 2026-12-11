@@ -15,7 +15,17 @@ import { copyFile, readFile, writeFile, stat } from "node:fs/promises";
 import path from "node:path";
 
 const dist = path.resolve("dist");
-const ROUTES = ["/", "/education", "/immigration", "/exams", "/contact", "/about"];
+const ROUTES = [
+  "/",
+  "/education",
+  "/immigration",
+  "/exams",
+  "/destinations",
+  "/language",
+  "/gallery",
+  "/contact",
+  "/about",
+];
 
 const rawUrl = (process.env.SITE_URL || "").trim().replace(/\/+$/, "");
 let siteUrl = "";
@@ -53,7 +63,8 @@ if (siteUrl) {
   const today = new Date().toISOString().slice(0, 10);
   const urls = ROUTES.map((route) => {
     const loc = route === "/" ? `${siteUrl}/` : `${siteUrl}${route}`;
-    const priority = route === "/" ? "1.0" : route === "/contact" ? "0.8" : "0.9";
+    const priority =
+      route === "/" ? "1.0" : route === "/contact" || route === "/about" ? "0.7" : "0.9";
     return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>${priority}</priority>\n  </url>`;
   }).join("\n");
 

@@ -73,7 +73,9 @@ If the push is rejected because the repository already has a README, run
 **B. Deploy from GitHub to Cloudflare.**
 
 1. Cloudflare → **Workers & Pages → Create → Connect to Git**, pick the repository.
-2. Build command `bun run build`, output directory `dist`.
+2. Build command `bun run build`, output directory `dist`. Under **Build → Environment
+   variables**, add `SITE_URL` = `https://uniqueeducationacademy.in` so the sitemap, canonical URLs
+   and the share card carry the real domain.
 3. **Settings → Variables and Secrets** → add `WEB3FORMS_KEY` (secret) so the form keeps emailing.
 4. **Settings → Domains & Routes → Add custom domain** and enter your domain.
 
