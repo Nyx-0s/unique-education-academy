@@ -104,6 +104,7 @@ export function BandScale() {
                 x={x(b)}
                 y="70"
                 textAnchor="middle"
+                className={major ? "band-graphic__tick band-graphic__tick--major" : "band-graphic__tick band-graphic__tick--minor"}
                 fontSize={major ? 11 : 9}
                 fontFamily="JetBrains Mono, monospace"
                 fill="currentColor"
@@ -120,9 +121,32 @@ export function BandScale() {
         <text x={x(7.25)} y="24" textAnchor="middle" fontSize="9" fontFamily="JetBrains Mono, monospace" fill="#8a6a1f">
           COMPETITIVE
         </text>
-        <text x="22" y="104" fontSize="9.5" fontFamily="JetBrains Mono, monospace" fill="currentColor" opacity="0.6">
+        <text
+          x="22"
+          y="104"
+          className="band-graphic__note band-graphic__note--wide"
+          fontSize="9.5"
+          fontFamily="JetBrains Mono, monospace"
+          fill="currentColor"
+          opacity="0.6"
+        >
           MOST UNIVERSITY OFFERS: 6.0 – 6.5 · NURSING &amp; MEDICINE OFTEN 7.0
         </text>
+        {/* Phones scale this SVG down, so the single long line would clip.
+            Two short lines replace it at phone widths. */}
+        <g
+          className="band-graphic__note--narrow"
+          fontFamily="JetBrains Mono, monospace"
+          fill="currentColor"
+          opacity="0.6"
+        >
+          <text x="22" y="98" fontSize="11.5">
+            MOST UNIVERSITY OFFERS: 6.0 – 6.5
+          </text>
+          <text x="22" y="111" fontSize="11.5">
+            NURSING &amp; MEDICINE OFTEN 7.0
+          </text>
+        </g>
         <line x1="22" y1="116" x2="478" y2="116" stroke="currentColor" strokeWidth="0.8" opacity="0.2" />
       </svg>
       <figcaption>
