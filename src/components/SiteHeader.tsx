@@ -173,9 +173,9 @@ export function SiteHeader() {
           </nav>
 
           <div className="head-actions">
-            <a className="head-phone" href={contact.phoneHref}>
+            <a className="head-phone" href={contact.phoneHref} aria-label={`Call ${contact.phone}`}>
               <Phone size={15} />
-              {contact.phone}
+              <span className="head-phone__label">{contact.phone}</span>
             </a>
 
             <div className="head-socials">

@@ -8,6 +8,7 @@ import {
 } from "@tanstack/react-router";
 import { SiteHeader } from "./components/SiteHeader";
 import { SiteFooter } from "./components/SiteFooter";
+import { MobileNav } from "./components/MobileNav";
 import { Preloader } from "./components/Preloader";
 import { HomePage } from "./pages/HomePage";
 import { EducationPage } from "./pages/EducationPage";
@@ -39,6 +40,7 @@ function SiteLayout() {
         <Outlet />
       </main>
       <SiteFooter />
+      <MobileNav />
     </>
   );
 }

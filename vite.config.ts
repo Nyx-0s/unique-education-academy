@@ -72,7 +72,7 @@ const LOGO_PAGE = `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Add the academy logo</title>
 <style>
   :root { color-scheme: light; }

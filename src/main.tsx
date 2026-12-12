@@ -15,6 +15,7 @@ import "./styles/smooth.css";
 import "./styles/dreamz.css";
 import "./styles/dreamz-home.css";
 import "./styles/dreamz-pages.css";
+import "./styles/mobile.css";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

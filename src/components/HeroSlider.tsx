@@ -54,6 +54,16 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
         if (e.key === "ArrowLeft") go(index - 1);
       }}
     >
+      <span className="hero-slider__mobile-bg" aria-hidden="true">
+        <img
+          key={slide.photo.src}
+          src={slide.photo.src}
+          alt=""
+          loading={index === 0 ? "eager" : "lazy"}
+          decoding="async"
+        />
+      </span>
+
       <span className="hero-slider__orb hero-slider__orb--a" aria-hidden="true" />
       <span className="hero-slider__orb hero-slider__orb--b" aria-hidden="true" />
 
