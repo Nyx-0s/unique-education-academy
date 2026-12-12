@@ -23,7 +23,6 @@ import library from "../assets/photos/gal-library.webp";
 import seminar from "../assets/photos/gal-seminar.webp";
 import study from "../assets/photos/gal-study.webp";
 import contactDesk from "../assets/photos/contact-desk.webp";
-import galAirport from "../assets/photos/gal-airport.webp";
 import galCampus from "../assets/photos/gal-campus.webp";
 import galHostel from "../assets/photos/gal-hostel.webp";
 import galMentor from "../assets/photos/gal-mentor.webp";
@@ -519,18 +518,6 @@ export const photos = {
     licenceUrl: "https://creativecommons.org/licenses/by/2.0/",
     source: commons("Convo UFV - June 14-12 (7397422632).jpg"),
   },
-  terminal: {
-    src: galAirport,
-    width: 1000,
-    height: 666,
-    alt: "The check-in hall inside Terminal 3 at Indira Gandhi International Airport",
-    caption: "Terminal 3, Indira Gandhi International Airport.",
-    title: "Terminal 3 Interior, IGI Airport",
-    author: "Biswarup Ganguly",
-    licence: "CC BY 3.0",
-    licenceUrl: "https://creativecommons.org/licenses/by/3.0/",
-    source: commons("Terminal 3 Interior - Indira Gandhi International Airport - New Delhi.jpg"),
-  },
 } satisfies Record<string, Photo>;
 
 export type PhotoKey = keyof typeof photos;
@@ -605,7 +592,7 @@ export const galleryGroups: {
     title: "The journey, one",
     accent: "document at a time.",
     side: "Passports, departures and convocation days. The stages every applicant passes through.",
-    items: ["procession", "terminal", "passport", "flight", "gate", "advice", "homeCaps"],
+    items: ["procession", "flight", "passport", "gate", "advice", "homeCaps"],
   },
   {
     key: "destinations",
