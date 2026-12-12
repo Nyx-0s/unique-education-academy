@@ -106,10 +106,10 @@ export function AboutPage() {
           eyebrow="Who you will sit with"
           title={
             <>
-              Two people, <em>one desk.</em>
+              One person, <em>one desk.</em>
             </>
           }
-          side="Appointments are taken by the leadership, not a call centre. Ask for either name when you book."
+          side="Appointments are taken by the Director himself, not a call centre. Every file is read and signed on this desk."
         />
         <div className="team-grid">
           {leadership.map((person, i) => (

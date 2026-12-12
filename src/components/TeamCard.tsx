@@ -1,6 +1,6 @@
 /**
  * Leadership cards. Drop a photograph into src/assets/team/ named after the
- * person (vikas.jpg, sandeep.jpg …) and it is picked up automatically; until
+ * person (sandeep.jpg …) and it is picked up automatically; until
  * then the card shows a monogram so the layout never has a broken image.
  */
 const files = import.meta.glob("../assets/team/*.{jpg,jpeg,png,webp}", {
@@ -51,12 +51,6 @@ export function TeamCard({ person, featured = false }: { person: Person; feature
 }
 
 export const leadership: Person[] = [
-  {
-    name: "Dr. Vikas Gautam",
-    role: "Managing Director",
-    note: "Leads the academy's admissions and visa advisory work from the Bahadurgarh desk.",
-    slug: "vikas",
-  },
   {
     name: "Mr. Sandeep Kumar",
     role: "Director",

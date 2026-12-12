@@ -11,17 +11,16 @@ Everything on the site is finished. This sheet is the short version for launch d
   bar and the footer list every page.
 - A photo-led design in the blue, lime and red palette of the reference site. The home opening is
   a five-slide carousel with the headline on the left and a photograph on the right, two buttons
-  under it, four hoverable photo service cards, four photographic visa cards, and the leadership
-  section with Dr. Vikas Gautam (Managing Director) and Mr. Sandeep Kumar (Director). The nav has
+  under it, four hoverable photo service cards, four photographic visa cards, and the About
+  section "One person, one desk" with Mr. Sandeep Kumar (Director). The nav has
   a plain hover/active underline, not a pill, and the footer opens on a "Think Global, Achieve
   More" photograph with a WhatsApp button and four round social links.
 - 40 licensed photographs, self-hosted, every one credited with its author and licence. The airport photo the client rejected is gone from the project; Immigration now opens on a plane in open sky. They are
   the pictures used throughout the site — hero frames, service cards, visa routes, page banners,
   the footer band — and the Gallery still shows all of them, grouped, with the credits.
-- Every page opens on its own photograph behind the blue wash; About carries the two leadership
-  portraits. Until you send the official portraits, those two cards show initials, so the layout
-  never has a broken image. Drop `vikas.jpg` and `sandeep.jpg` into `src/assets/team/` and they
-  appear automatically.
+- Every page opens on its own photograph behind the blue wash; About carries the Director's
+  portrait. Until you send the official photograph, the card shows initials, so the layout never
+  has a broken image. Drop `sandeep.jpg` into `src/assets/team/` and it appears automatically.
 - A drawn street map of the academy on the Contact page next to the real Google pin, plus a
   “before you visit” checklist.
 - Your seal logo in the header, the preloader, the browser tab and the share card.
