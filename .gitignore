@@ -1,0 +1,43 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Local preview + delivery artifacts
+artifacts
+.wrangler
+.dev.vars
+.site-url
+
+# Delivery snapshot + local git worktree copies
+github-upload
+
+# Workspace internals
+.freecode
+.freecode-source-ready
+
+# Workspace agent notes (not part of the delivered project)
+AGENTS.md
+
+# Local preview proxy launcher (workspace-specific ports)
+scripts/preview.mjs

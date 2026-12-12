@@ -1,0 +1,487 @@
+/* ============================================================
+   Last-pass typography & materials
+   Loaded after every page stylesheet. Keep this file short and
+   specific: it resolves shared type sizes, contrast and edges so
+   the site reads as one confident, legible system.
+   ============================================================ */
+
+/* --- Reading comfort ---------------------------------------- */
+.hero__intro {
+  max-width: 46ch;
+  font-size: clamp(1.08rem, 1.22vw, 1.2rem);
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+
+.section-head__side {
+  max-width: 33ch;
+  font-size: 1.02rem;
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+
+.page-hero__side p {
+  max-width: 32ch;
+  font-size: 1.04rem;
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+
+.page-hero__title em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+}
+
+.body-copy,
+.lead {
+  text-wrap: pretty;
+}
+
+/* Fine labels stay small but never below comfortable print size. */
+.brand__sub,
+.eyebrow,
+.mono,
+th,
+dt {
+  text-wrap: nowrap;
+}
+
+/* --- Buttons: firm, not shouty ----------------------------- */
+.btn {
+  transition:
+    color 0.3s var(--ease),
+    border-color 0.3s var(--ease),
+    transform 0.3s var(--ease-out),
+    box-shadow 0.3s var(--ease-out);
+}
+
+.btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 rgba(138, 106, 31, 0.28);
+}
+
+.btn:active {
+  transform: translate(0, 0);
+  box-shadow: none;
+}
+
+.btn--ghost:hover {
+  border-color: var(--ink);
+  box-shadow: 4px 4px 0 rgba(25, 21, 16, 0.14);
+}
+
+.link-underline {
+  font-size: 0.95rem;
+  font-weight: 550;
+}
+
+/* --- Form fields ------------------------------------------- */
+.field input,
+.field select,
+.field textarea {
+  padding: 0.8rem 0.85rem;
+  font-size: 1.02rem;
+}
+
+.field label {
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: #9c9284;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-bottom-color: var(--accent);
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+
+/* --- Cards & tables: hard edges ---------------------------- */
+.pillar,
+.programme-card,
+.value-card,
+.contact-card,
+.detail,
+.faq__item {
+  box-shadow: none;
+}
+
+.pillar:hover,
+.programme-card:hover,
+.value-card:hover {
+  border-color: var(--line-strong);
+}
+
+/* --- Dark surfaces ----------------------------------------- */
+.band-dark,
+.site-foot {
+  background: #15110a;
+}
+
+.band-dark ::selection,
+.site-foot ::selection {
+  background: var(--gold);
+  color: #15110a;
+}
+
+/* --- Header rhythm on tablet ------------------------------- */
+@media (max-width: 1080px) {
+  .tabbar__link {
+    padding-inline: 0.8rem;
+  }
+
+  .tabbar__link:first-child {
+    padding-left: 0;
+  }
+}
+
+@media (max-width: 420px) {
+  .brand__logo {
+    width: 2.15rem;
+    height: 2.15rem;
+  }
+
+  .tabbar__link {
+    font-size: 0.95rem;
+    padding-inline: 0.68rem;
+  }
+}
+
+/* --- Honest motion ----------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .btn:hover {
+    transform: none;
+    box-shadow: none;
+  }
+}
+
+/* --- Header socials: below 620px the phone number becomes the
+       round call button in the tab strip and the masthead has no
+       room for the pair without squeezing the name, so the icons
+       stay in the footer and on the Contact page. --- */
+@media (max-width: 620px) {
+  .head-socials {
+    display: none;
+  }
+}
+
+/* --- Small screens: keep the masthead readable and unclipped --- */
+@media (max-width: 620px) {
+  .head-phone {
+    display: none;
+  }
+
+  .brand {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 520px) {
+  .display {
+    font-size: clamp(2.15rem, 9.4vw, 3rem);
+    letter-spacing: -0.038em;
+    line-height: 0.96;
+  }
+
+  .brand__name {
+    font-size: 1rem;
+    white-space: normal;
+    line-height: 1.1;
+  }
+}
+
+/* --- Hero: three deliberate lines on desktop --------------- */
+@media (min-width: 901px) {
+  .hero__grid {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.8fr);
+  }
+
+  .hero__title {
+    max-width: 18ch;
+    font-size: clamp(3.4rem, 6.4vw, 5.6rem);
+  }
+}
+
+/* --- Descenders must never be clipped by reveal masks ------ */
+.hero__title .line {
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+
+/* --- One last legibility nudge for navigation ------------- */
+.nav__link {
+  font-size: 1rem;
+}
+
+.tabbar__link {
+  font-size: 1.02rem;
+}
+
+.head-phone {
+  font-size: 1.02rem;
+}
+
+.eyebrow {
+  font-size: 0.75rem;
+}
+
+.brand__sub {
+  font-size: 0.76rem;
+  letter-spacing: 0.12em;
+}
+
+@media (max-width: 1240px) {
+  .hero {
+    padding-top: 10.25rem;
+  }
+
+  .page-hero {
+    padding-top: 9.75rem;
+  }
+}
+
+/* --- Dark surfaces: real contrast, not decoration ---------- */
+.band-dark .section-head__side {
+  color: rgba(248, 244, 233, 0.72);
+}
+
+.band-dark .eyebrow {
+  color: rgba(248, 244, 233, 0.66);
+}
+
+.band-dark .timeline__title {
+  color: #fbf7ec;
+}
+
+.band-dark .timeline__copy {
+  color: rgba(248, 244, 233, 0.72);
+}
+
+.band-dark .timeline__year {
+  color: var(--gold);
+}
+
+.contact-card--accent .contact-card__note,
+.contact-card--accent .contact-card__label {
+  color: rgba(253, 250, 242, 0.85);
+}
+
+.contact-card--accent .contact-card__phone {
+  color: #fdfaf2;
+}
+
+/* --- Social chips before the profile links exist ----------- */
+.social-soon {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: 1px dashed var(--line-strong);
+  border-radius: 50%;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  cursor: default;
+}
+
+.foot-socials .social-soon {
+  width: 1.9rem;
+  height: 1.9rem;
+  border-color: rgba(248, 244, 233, 0.28);
+  color: rgba(248, 244, 233, 0.5);
+}
+
+/* --- Map card: coordinates and two clear map actions ------- */
+.map-embed {
+  border-radius: 2px;
+}
+
+.map-embed iframe {
+  filter: saturate(0.82) contrast(1.02);
+}
+
+.map-embed__pin {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+.map-embed__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.1rem;
+  margin-top: 0.55rem;
+}
+
+.map-embed__actions .link-underline {
+  margin-top: 0;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+@media (max-width: 640px) {
+  .map-embed iframe {
+    height: 22rem;
+  }
+}
+
+/* --- Preloader: the academy name sits on one line --------------- */
+.preloader__inner {
+  width: min(460px, 84vw);
+}
+
+.preloader__name {
+  font-size: clamp(1.25rem, 4.6vw, 1.95rem);
+  line-height: 1.08;
+}
+
+/* --- Preloader: the descriptor should not orphan a word --------- */
+.preloader__desc {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.1em 0.42em;
+  font-size: 0.72rem;
+  letter-spacing: 0.09em;
+}
+
+.preloader__desc span {
+  white-space: nowrap;
+}
+
+.preloader__desc span:not(:last-child)::after {
+  content: "·";
+  margin-left: 0.42em;
+  color: var(--line-strong);
+}
+
+/* On phones the words stack without separator dots, so no dot is left dangling. */
+@media (max-width: 620px) {
+  .preloader__desc {
+    gap: 0.12em 0.95em;
+  }
+
+  .preloader__desc span:not(:last-child)::after {
+    content: none;
+  }
+}
+
+@media (max-width: 360px) {
+  .preloader__desc {
+    font-size: 0.66rem;
+    letter-spacing: 0.06em;
+  }
+}
+
+/* The tab strip fades out where the call button begins, so no label is
+   sliced in half at the edge. */
+@media (max-width: 1240px) {
+  .tabbar {
+    padding-right: 1.5rem;
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 26px), transparent);
+    mask-image: linear-gradient(90deg, #000 calc(100% - 26px), transparent);
+  }
+}
+
+/* --- Phone: full text on wide screens, a single clear button on phones --- */
+.head-call {
+  display: none;
+  place-items: center;
+  width: 2.9rem;
+  height: 2.9rem;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  background: rgba(253, 250, 242, 0.7);
+  color: var(--accent);
+  transition:
+    color 0.28s var(--ease),
+    background 0.28s var(--ease),
+    border-color 0.28s var(--ease);
+}
+
+.head-call:hover,
+.head-call:focus-visible {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fdfaf2;
+}
+
+/* The tab bar scrolls on its own; the call button holds the right edge. */
+.tabbar-shell {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.tabbar-shell .tabbar {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+@media (max-width: 620px) {
+  .head-call {
+    display: grid;
+  }
+}
+
+/* --- Brand mark: give the seal room to read at 44px ------- */
+.brand__logo {
+  width: 3.1rem;
+  height: 3.1rem;
+  border-radius: 50%;
+}
+
+@media (max-width: 1240px) {
+  .brand__logo {
+    width: 2.8rem;
+    height: 2.8rem;
+  }
+}
+
+@media (max-width: 1240px) {
+  .brand__name {
+    font-size: 1.1rem;
+    line-height: 1.08;
+  }
+}
+
+@media (max-width: 380px) {
+  .brand__name {
+    font-size: 1rem;
+    line-height: 1.08;
+  }
+
+  .brand__sub {
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+  }
+
+  .brand__logo {
+    width: 2.4rem;
+    height: 2.4rem;
+  }
+}
+
+/* --- Long addresses must never widen the page ----------------- */
+.contact-card,
+.contact-card a,
+.contact-card strong,
+.contact-card__phone {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+  .contact-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
