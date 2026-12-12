@@ -12,6 +12,8 @@ import { ConsultationBand, PageHero, SectionHead } from "../components/sections"
 import { Reveal, usePageMeta } from "../components/primitives";
 import { photos } from "../content/photos";
 
+const stepPhotos = [photos.advice, photos.jnu, photos.passport, photos.homeCaps];
+
 export function EducationPage() {
   usePageMeta(
     "Education — Unique Education Academy",
@@ -135,7 +137,7 @@ export function EducationPage() {
         </p>
       </section>
 
-      <section className="section shell" style={{ paddingTop: 0 }}>
+      <section className="section shell" id="admissions" style={{ paddingTop: 0 }}>
         <SectionHead
           eyebrow="Admissions support"
           title={
@@ -148,8 +150,16 @@ export function EducationPage() {
         <div className="step-grid">
           {admissionSteps.map((step, i) => (
             <Reveal key={step.num} delay={i * 60}>
-              <div className="step">
-                <span className="step__num">{step.num}</span>
+              <div className="step step--photo">
+                <span className="step__media">
+                  <img
+                    src={stepPhotos[i].src}
+                    alt={stepPhotos[i].alt}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span className="step__num">{step.num}</span>
+                </span>
                 <h3>{step.title}</h3>
                 <p>{step.copy}</p>
               </div>

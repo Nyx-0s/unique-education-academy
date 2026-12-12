@@ -109,8 +109,8 @@ const slides: HeroSlide[] = [
 ];
 
 const pillarPhotos: Record<string, { src: string; alt: string }> = {
-  Education: { src: photos.teacher.src, alt: photos.teacher.alt },
-  Immigration: { src: photos.airport.src, alt: photos.airport.alt },
+  Education: { src: photos.university.src, alt: photos.university.alt },
+  Immigration: { src: photos.flight.src, alt: photos.flight.alt },
   "Exam Preparation": { src: photos.officers.src, alt: photos.officers.alt },
   Exams: { src: photos.officers.src, alt: photos.officers.alt },
 };
@@ -128,13 +128,13 @@ const visaRoutes = [
     title: "Family visa",
     note: "Spouses, children and parents",
     copy: "Relationship evidence assembled properly — the part most applications get wrong.",
-    photo: photos.homeCounsel,
+    photo: photos.familyBeach,
   },
   {
     title: "Study visa",
     note: "Admission to arrival",
     copy: "Offer, tuition, living funds and the interview, prepared in the order the officer reads them.",
-    photo: photos.students,
+    photo: photos.studyAbroad,
   },
   {
     title: "Skilled work visa",
@@ -203,7 +203,7 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="section shell">
+      <section className="section shell" id="services">
         <SectionHead
           eyebrow="What we do"
           title={

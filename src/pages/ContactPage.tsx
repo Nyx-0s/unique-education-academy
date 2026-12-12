@@ -238,19 +238,34 @@ export function ContactPage() {
       <section className="shell" style={{ paddingTop: "clamp(2rem,4vw,3rem)" }}>
         <div className="visit-band">
           <ContactMap />
-          <div className="visit-band__note">
-            <p className="eyebrow eyebrow--plain">Before you visit</p>
-            <p>
-              Bring your last marksheet, a photo ID and any visa or test documents already in hand.
-              A first consultation takes about forty-five minutes and costs nothing.
-            </p>
-            <ul>
-              <li>Marksheets and certificates</li>
-              <li>Passport, if you hold one</li>
-              <li>Language score, if already taken</li>
-            </ul>
-          </div>
         </div>
+      </section>
+
+      <section className="section shell before-visit" id="before-visit">
+        <div className="before-visit__intro">
+          <p className="eyebrow">Before you visit</p>
+          <h2>
+            Bring the file, <em>not the folder.</em>
+          </h2>
+          <p>
+            A first consultation takes about forty-five minutes and costs nothing. Bring what you
+            already have — we will tell you what is missing.
+          </p>
+        </div>
+        <ul className="before-visit__list">
+          <li>
+            <strong>Marksheets and certificates</strong>
+            <span>Latest marksheet, and any degree or diploma already completed.</span>
+          </li>
+          <li>
+            <strong>Passport, if you hold one</strong>
+            <span>Photo ID is enough when a passport has not been issued yet.</span>
+          </li>
+          <li>
+            <strong>Language score, if already taken</strong>
+            <span>IELTS, PTE or a mock result — even an old one helps us place you.</span>
+          </li>
+        </ul>
       </section>
 
       <section className="shell">

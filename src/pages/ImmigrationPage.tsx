@@ -21,7 +21,7 @@ export function ImmigrationPage() {
   return (
     <>
       <PageHero
-        photo={{ src: photos.airport.src, alt: photos.airport.alt }}
+        photo={{ src: photos.flight.src, alt: photos.flight.alt }}
         crumb="Immigration"
         eyebrow={immigrationHero.eyebrow}
         title={

@@ -63,6 +63,12 @@ export function DestinationsPage() {
             <Reveal key={d.code} delay={i * 60}>
               <article className="dest-card">
                 <div className="dest-card__media">
+                  <img
+                    src={photos[d.photo as keyof typeof photos].src}
+                    alt={photos[d.photo as keyof typeof photos].alt}
+                    loading="lazy"
+                    decoding="async"
+                  />
                   <span className="dest-card__code">{d.code}</span>
                   <span className="dest-card__flag" aria-hidden="true">
                     {d.flag}

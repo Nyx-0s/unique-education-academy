@@ -1,8 +1,11 @@
 import classroom from "../assets/photos/edu-classroom.webp";
 import students from "../assets/photos/edu-students.webp";
 import teacher from "../assets/photos/edu-teacher.webp";
+import university from "../assets/photos/edu-university.webp";
+import studyAbroad from "../assets/photos/edu-study-abroad.webp";
 import advice from "../assets/photos/imm-advice.webp";
-import airport from "../assets/photos/imm-airport.webp";
+import flight from "../assets/photos/imm-flight.webp";
+import familyBeach from "../assets/photos/imm-family.webp";
 import gate from "../assets/photos/imm-gate.webp";
 import passport from "../assets/photos/imm-passport.webp";
 import examHall from "../assets/photos/exam-hall.webp";
@@ -80,6 +83,30 @@ export const photos = {
     licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
     source: commons("Teacher training in Naura.jpg"),
   },
+  university: {
+    src: university,
+    width: 1500,
+    height: 1129,
+    alt: "A university campus building lit at dusk behind trees",
+    caption: "A campus at dusk. Recognition is checked before a name reaches the shortlist.",
+    title: "Tokai University Isehara campus",
+    author: "Mzaki",
+    licence: "CC0",
+    licenceUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+    source: commons("Tokai University Isehara Campus Building No. 2.jpg"),
+  },
+  studyAbroad: {
+    src: studyAbroad,
+    width: 1500,
+    height: 1000,
+    alt: "Students working at long desks in a university library",
+    caption: "A university reading room. Reading lists and coursework start on day one.",
+    title: "Students studying in a university library",
+    author: "Gary Todd",
+    licence: "CC0",
+    licenceUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+    source: commons("Sias Library - Students Studying 2017.jpg"),
+  },
   students: {
     src: students,
     width: 1000,
@@ -104,17 +131,29 @@ export const photos = {
     licenceUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
     source: "https://stocksnap.io/photo/passport-table-VZTYVVUYZB",
   },
-  airport: {
-    src: airport,
+  flight: {
+    src: flight,
+    width: 1600,
+    height: 1067,
+    alt: "A passenger aircraft climbing through a clear blue sky",
+    caption: "Departures. The visa file is finished before the flight is booked.",
+    title: "Flying airplane in the sky",
+    author: "BhuyanBhaskar",
+    licence: "CC BY 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/4.0/",
+    source: commons("Flying Airplane in the Sky.jpg"),
+  },
+  familyBeach: {
+    src: familyBeach,
     width: 1280,
-    height: 960,
-    alt: "Passengers walking through the departures hall at Delhi airport",
-    caption: "Departures, Delhi. The last mile of a visa file happens at an airport desk.",
-    title: "Welcome Area, Delhi T3 Departure",
-    author: "Ramesh NG",
-    licence: "CC BY-SA 2.0",
-    licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0/",
-    source: commons("Welcome Area Delhi T3 Departure IGI Airport.jpg"),
+    height: 853,
+    alt: "A family sitting together on a beach during a holiday",
+    caption: "A family holiday. Visitor and family files are judged on ties at home as much as plans abroad.",
+    title: "Family on a beach holiday",
+    author: "Ltlbean",
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+    source: commons("Family Beach pic.jpg"),
   },
   advice: {
     src: advice,
@@ -566,7 +605,7 @@ export const galleryGroups: {
     title: "The journey, one",
     accent: "document at a time.",
     side: "Passports, departures and convocation days. The stages every applicant passes through.",
-    items: ["procession", "terminal", "passport", "airport", "gate", "advice", "homeCaps"],
+    items: ["procession", "terminal", "passport", "flight", "gate", "advice", "homeCaps"],
   },
   {
     key: "destinations",

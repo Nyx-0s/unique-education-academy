@@ -7,39 +7,6 @@ import { Reveal, usePageMeta } from "../components/primitives";
 import { TeamCard, leadership } from "../components/TeamCard";
 import { photos } from "../content/photos";
 
-function BlueprintArt() {
-  return (
-    <div className="about-hero__art" aria-hidden="true">
-      <svg viewBox="0 0 560 470" fill="none" preserveAspectRatio="xMidYMid meet">
-        <g stroke="rgba(22,19,15,.16)">
-          <path d="M0 90h560M0 180h560M0 270h560M0 360h560M70 0v470M160 0v470M250 0v470M340 0v470M430 0v470M520 0v470" />
-        </g>
-        <g stroke="rgba(22,19,15,.55)">
-          <path d="M150 400V232a130 130 0 0 1 260 0v168" strokeWidth="1.4" />
-          <path d="M186 400V232a94 94 0 0 1 188 0v168" strokeWidth="1.1" />
-          <path d="M222 400V232a58 58 0 0 1 116 0v168" strokeWidth="1.1" />
-          <path d="M150 400h260" strokeWidth="1.4" />
-          <path d="M280 400v-72" strokeWidth="1.1" />
-        </g>
-        <circle cx="280" cy="232" r="30" stroke="#a8451f" strokeWidth="1.2" />
-        <circle cx="280" cy="232" r="6" fill="#a8451f" />
-        <path d="M280 202v-28M280 262v28M250 232h-28M310 232h28" stroke="#a8451f" strokeWidth="1" opacity="0.6" />
-        <path d="M76 436h408" stroke="rgba(22,19,15,.35)" strokeDasharray="2 6" />
-        <g fill="rgba(22,19,15,.55)" fontFamily="JetBrains Mono, monospace" fontSize="9" letterSpacing="1.6">
-          <text x="76" y="64">PLAN 01 — THE ACADEMY</text>
-          <text x="76" y="454">SCALE 1:100</text>
-          <text x="424" y="200">ARCH / GATEWAY</text>
-          <text x="424" y="214">SHEET 01 / 01</text>
-        </g>
-        <path d="M150 420v10M410 420v10M150 425h263" stroke="rgba(22,19,15,.4)" />
-      </svg>
-      <span className="about-hero__tag">
-        <span>●</span> {brand.contact.addressLine2}
-      </span>
-    </div>
-  );
-}
-
 export function AboutPage() {
   usePageMeta(
     `About — ${brand.fullName}`,
@@ -82,7 +49,20 @@ export function AboutPage() {
             </div>
           </Reveal>
           <Reveal delay={120}>
-            <BlueprintArt />
+            <figure className="about-photo">
+              <img
+                src={photos.advice.src}
+                alt={photos.advice.alt}
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>
+                <span className="about-photo__label">The counselling desk</span>
+                <span className="about-photo__note">
+                  One advisor, one file — Jakhauda, Bahadurgarh.
+                </span>
+              </figcaption>
+            </figure>
           </Reveal>
         </div>
       </section>

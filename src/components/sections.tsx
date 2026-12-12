@@ -88,7 +88,7 @@ export function ConsultationBand({
   note?: string;
 }) {
   return (
-    <section className="cta-close">
+    <section className="cta-close" id="consult">
       <div className="shell cta-close__inner">
         <div>
           <p className="eyebrow">{eyebrow}</p>
