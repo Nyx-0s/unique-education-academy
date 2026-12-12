@@ -15,7 +15,7 @@ Everything on the site is finished. This sheet is the short version for launch d
   section with Dr. Vikas Gautam (Managing Director) and Mr. Sandeep Kumar (Director). The nav has
   a plain hover/active underline, not a pill, and the footer opens on a "Think Global, Achieve
   More" photograph with a WhatsApp button and four round social links.
-- 36 licensed photographs, self-hosted, every one credited with its author and licence. They are
+- 40 licensed photographs, self-hosted, every one credited with its author and licence. The airport photo the client rejected is gone from the project; Immigration now opens on a plane in open sky. They are
   the pictures used throughout the site — hero frames, service cards, visa routes, page banners,
   the footer band — and the Gallery still shows all of them, grouped, with the credits.
 - Every page opens on its own photograph behind the blue wash; About carries the two leadership
