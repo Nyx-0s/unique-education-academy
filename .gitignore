@@ -41,3 +41,6 @@ AGENTS.md
 
 # Local preview proxy launcher (workspace-specific ports)
 scripts/preview.mjs
+
+# Delivery ZIP is rebuilt from source; keeps 30 MB blobs out of history
+download/UEA-website-FINAL.zip
