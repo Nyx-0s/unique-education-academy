@@ -19,7 +19,7 @@ export function Preloader() {
     document.body.style.overflow = "hidden";
 
     const start = performance.now();
-    const duration = 360;
+    const duration = 240;
     let frame = 0;
 
     const tick = (now: number) => {
@@ -34,7 +34,7 @@ export function Preloader() {
           document.body.classList.remove("is-loading");
           document.body.style.overflow = "";
           sessionStorage.setItem("uea-preload", "1");
-        }, 150);
+        }, 60);
       }
     };
     frame = requestAnimationFrame(tick);

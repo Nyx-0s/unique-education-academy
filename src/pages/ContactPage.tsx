@@ -6,8 +6,6 @@ import { PageHero, SectionHead } from "../components/sections";
 import { Reveal, usePageMeta } from "../components/primitives";
 import { Faq } from "../components/Faq";
 import { ContactMap } from "../components/Graphics";
-import { Figure } from "../components/Photo";
-import { photos } from "../content/photos";
 
 type FormValues = {
   name: string;
@@ -238,10 +236,6 @@ export function ContactPage() {
       <section className="shell" style={{ paddingTop: "clamp(2rem,4vw,3rem)" }}>
         <div className="visit-band">
           <ContactMap />
-          <Figure
-            photo={photos.desk}
-            className="visit-band__photo"
-          />
           <div className="visit-band__note">
             <p className="eyebrow eyebrow--plain">Before you visit</p>
             <p>

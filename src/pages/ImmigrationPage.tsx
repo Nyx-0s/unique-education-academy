@@ -8,10 +8,8 @@ import {
   visaRoutes,
 } from "../content/immigration";
 import { ArrowUpRight, Check } from "../components/Icons";
-import { Figure, PhotoCredits, PhotoStrip } from "../components/Photo";
 import { ConsultationBand, PageHero, SectionHead } from "../components/sections";
 import { Reveal, usePageMeta } from "../components/primitives";
-import { photos } from "../content/photos";
 
 export function ImmigrationPage() {
   usePageMeta(
@@ -40,12 +38,6 @@ export function ImmigrationPage() {
               <strong>{m.v}</strong>
             </div>
           ))}
-        </div>
-      </section>
-
-      <section className="shell">
-        <div className="photo-lead">
-          <Figure photo={photos.airport} priority />
         </div>
       </section>
 
@@ -83,10 +75,6 @@ export function ImmigrationPage() {
             </Reveal>
           ))}
         </div>
-      </section>
-
-      <section className="shell" style={{ paddingBottom: "clamp(1rem,2vw,2rem)" }}>
-        <PhotoStrip items={[photos.passport, photos.advice, photos.gate]} />
       </section>
 
       <section className="section--tight">
@@ -196,10 +184,6 @@ export function ImmigrationPage() {
           </Link>
         </div>
       </section>
-
-      <div className="shell">
-        <PhotoCredits items={[photos.airport, photos.passport, photos.advice, photos.gate]} />
-      </div>
 
       <div className="shell">
         <ConsultationBand

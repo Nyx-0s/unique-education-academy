@@ -1,27 +1,115 @@
-import type { CSSProperties } from "react";
 import { Link } from "@tanstack/react-router";
 import { brand } from "../brand";
-import { commitments, method, pillars, stats, whyUs } from "../content/site";
-import { homeCarousel, homeStrip, photos } from "../content/photos";
+import { commitments, method, pillars, stats } from "../content/site";
+import { featuredDestinations, otherDestinations } from "../content/destinations";
+import { examFamilies } from "../content/exams";
 import { ArrowUpRight } from "../components/Icons";
-import { ConsultationBand, HeroArt, SectionHead } from "../components/sections";
-import { PhotoCarousel } from "../components/Carousel";
-import { PhotoStrip } from "../components/Photo";
+import { IconCap, IconChat, IconGlobe, IconPlane, IconShield, IconUsers } from "../components/LineIcons";
+import { ConsultationBand, SectionHead } from "../components/sections";
+import { HeroSlider, type HeroSlide } from "../components/HeroSlider";
 import { Counter, Reveal, usePageMeta } from "../components/primitives";
 
-const marquee = [
-  "University admissions",
-  "Study abroad",
-  "Study visa",
-  "Work visa",
-  "Permanent residency",
-  "IELTS",
-  "PTE",
-  "UPSC",
-  "State PSC",
-  "SSC",
-  "Banking",
-  "Railways",
+const slides: HeroSlide[] = [
+  {
+    eyebrow: "Study abroad · Admissions 2026",
+    lines: ["Your future abroad", "starts here in Bahadurgarh."],
+    copy: "University admissions from Class 10 through doctoral study — with the recognition, the intake and the real cost checked before a name reaches your shortlist.",
+    primary: { label: "Explore education", to: "/education" },
+    secondary: { label: "Book a consultation", to: "/contact" },
+    facts: [
+      { k: "destinations", v: "18" },
+      { k: "levels", v: "Class 10 – PhD" },
+      { k: "intakes", v: "Sep · Jan · May" },
+    ],
+    badge: { value: "18", label: "Countries" },
+    card: ["Recognition verified first", "Costs quoted in writing", "One advisor per file"],
+  },
+  {
+    eyebrow: "Immigration · Visas & residency",
+    lines: ["Visas are decided", "on evidence, not luck."],
+    copy: "Study, work, family and visitor visas, plus permanent-residency planning. Eligibility is assessed honestly before a file is opened — and we say when a route will not hold.",
+    primary: { label: "Explore immigration", to: "/immigration" },
+    secondary: { label: "Talk to an advisor", to: "/contact" },
+    facts: [
+      { k: "routes", v: "Six" },
+      { k: "prep", v: "IELTS · PTE" },
+      { k: "advice", v: "Written plan" },
+    ],
+    badge: { value: "6", label: "Visa routes" },
+    card: ["Documents read as an officer reads them", "Financial evidence prepared properly", "Interview practice included"],
+  },
+  {
+    eyebrow: "Language lab · IELTS & PTE",
+    lines: ["Band 7 is taught", "one paper at a time."],
+    copy: "Small batches with the same faculty in classroom and live-online, weekly mocks marked against the official band descriptors, and a written feedback sheet after every test.",
+    primary: { label: "See the language lab", to: "/language" },
+    secondary: { label: "Book a level test", to: "/contact" },
+    facts: [
+      { k: "batch size", v: "6 – 12" },
+      { k: "mocks", v: "Weekly" },
+      { k: "formats", v: "Classroom · Online" },
+    ],
+    badge: { value: "7", label: "Target band" },
+    card: ["Four skills, marked separately", "Writing corrected by a trainer", "Speaking under exam conditions"],
+  },
+  {
+    eyebrow: "Public service · Exam coaching",
+    lines: ["A government post", "needs a plan, not hope."],
+    copy: "UPSC and State PSC, SSC, banking, railways, defence and teaching — foundation batches through to evaluated answer writing and interview-stage mentoring.",
+    primary: { label: "Explore exam coaching", to: "/exams" },
+    secondary: { label: "Request a timetable", to: "/contact" },
+    facts: [
+      { k: "families", v: "Eight" },
+      { k: "assessment", v: "Weekly" },
+      { k: "stages", v: "Prelims → Interview" },
+    ],
+    badge: { value: "8", label: "Exam families" },
+    card: ["Batches of 12 – 35 learners", "Answer scripts evaluated", "Mentoring to the interview"],
+  },
+  {
+    eyebrow: "Eighteen destinations · One desk",
+    lines: ["Wherever you are", "headed, we have looked."],
+    copy: "Canada, the UK, Australia and Germany lead the list, with fourteen more behind them. Each route is checked for recognition, funds evidence and what happens after you graduate.",
+    primary: { label: "Compare destinations", to: "/destinations" },
+    secondary: { label: "Book a consultation", to: "/contact" },
+    facts: [
+      { k: "countries", v: "18" },
+      { k: "support", v: "Until you land" },
+      { k: "guidance", v: "Shortlist → arrival" },
+    ],
+    badge: { value: "18", label: "Destinations" },
+    card: ["Profile first, country second", "Post-study routes mapped", "Arrival planned before departure"],
+  },
+];
+
+const featureIcons = [IconShield, IconUsers, IconChat, IconCap];
+
+const features = [
+  {
+    title: "Verified guidance",
+    copy: "Recognition, affiliation and course structure checked at the source — never assumed.",
+  },
+  {
+    title: "One advisor, start to finish",
+    copy: "The person who assesses your case also answers your calls. No call centres.",
+  },
+  {
+    title: "Costs in writing",
+    copy: "Tuition, government and embassy charges shown separately from our fee, before you commit.",
+  },
+  {
+    title: "Small batches",
+    copy: "Twelve to thirty-five learners, taught by faculty who know your weakest topic.",
+  },
+];
+
+const countries = [
+  ...featuredDestinations.map((d) => ({
+    code: d.code,
+    name: d.country,
+    note: d.intakes,
+  })),
+  ...otherDestinations.map((d) => ({ code: d.code, name: d.country, note: d.note })),
 ];
 
 export function HomePage() {
@@ -32,69 +120,26 @@ export function HomePage() {
 
   return (
     <>
-      <section className="hero">
-        <div className="shell hero__grid">
-          <div>
-            <p className="eyebrow">{brand.descriptor}</p>
-            <h1 className="display hero__title">
-              <span className="line">
-                <span style={{ "--d": "0ms" } as CSSProperties}>One academy for</span>
-              </span>
-              <span className="line">
-                <span style={{ "--d": "60ms" } as CSSProperties}>wherever you are</span>
-              </span>
-              <span className="line">
-                <span style={{ "--d": "120ms" } as CSSProperties}>
-                  <em>headed.</em>
-                </span>
-              </span>
-            </h1>
-            <p className="hero__intro">
-              A university seat, a visa, a government post. Three different ambitions, one place to
-              begin — with verified options, small classes and advice that tells you the truth about
-              the odds.
-            </p>
-            <div className="hero__actions">
-              <Link to="/contact" className="btn">
-                <span>Book a consultation</span>
-                <ArrowUpRight />
-              </Link>
-              <Link to="/education" className="btn btn--ghost">
-                <span>Explore services</span>
-              </Link>
-            </div>
-            <dl className="hero__meta">
-              <div>
-                <dt>Campus</dt>
-                <dd>Bahadurgarh, Haryana</dd>
-              </div>
-              <div>
-                <dt>Pathways</dt>
-                <dd>Education · Visas · Exams</dd>
-              </div>
-              <div>
-                <dt>Languages</dt>
-                <dd>IELTS · PTE</dd>
-              </div>
-            </dl>
+      <HeroSlider slides={slides} />
+
+      <section className="feature-bar" aria-label="Why families choose the academy">
+        <div className="shell">
+          <div className="feature-bar__grid">
+            {features.map((f, i) => {
+              const Icon = featureIcons[i] ?? IconCap;
+              return (
+                <div className="feature-cell" key={f.title}>
+                  <span className="feature-cell__icon" aria-hidden="true">
+                    <Icon size={20} />
+                  </span>
+                  <h3>{f.title}</h3>
+                  <p>{f.copy}</p>
+                </div>
+              );
+            })}
           </div>
-          <HeroArt />
         </div>
       </section>
-
-      <div className="marquee" aria-label="Services and examinations">
-        <div className="marquee__track">
-          {[0, 1].map((group) => (
-            <div className="marquee__group" key={group} aria-hidden={group === 1}>
-              {marquee.map((item) => (
-                <span className="marquee__item" key={`${group}-${item}`}>
-                  {item}
-                </span>
-              ))}
-            </div>
-          ))}
-        </div>
-      </div>
 
       <section className="section shell">
         <SectionHead
@@ -108,12 +153,12 @@ export function HomePage() {
         />
         <div className="pillars">
           {pillars.map((pillar, i) => (
-            <Reveal key={pillar.title} delay={i * 80}>
+            <Reveal key={pillar.title} delay={i * 70}>
               <Link to={pillar.to} className="pillar">
                 <div className="pillar__top">
                   <span className="pillar__num">{pillar.num}</span>
                   <span className="pillar__arrow" aria-hidden="true">
-                    <ArrowUpRight size={16} />
+                    <ArrowUpRight size={15} />
                   </span>
                 </div>
                 <h3 className="pillar__title">{pillar.title}</h3>
@@ -133,64 +178,94 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="section shell" style={{ paddingTop: 0 }}>
-        <SectionHead
-          eyebrow="Inside the academy"
-          title={
-            <>
-              The work, <em>up close.</em>
-            </>
-          }
-          side="Teaching rooms, reading halls, laboratories and the departure lounge. A look at the places this work actually happens in."
-          action={{ label: "Open the gallery", to: "/gallery" }}
-        />
-        <PhotoCarousel
-          items={homeCarousel.map((key) => photos[key])}
-          label="Photographs from the academy's work"
-        />
+      <section className="about-band section" id="about">
+        <div className="shell about-band__grid">
+          <Reveal>
+            <p className="eyebrow">About the academy</p>
+            <p className="about-band__statement">
+              Most advice is confident. <strong>Very little of it is verified.</strong>
+            </p>
+          </Reveal>
+          <div className="about-band__side">
+            <p>
+              Unique Education Academy began with a counselling desk in Bahadurgarh and one recurring
+              problem: families were arriving with too much information, very little of it checked,
+              and nobody willing to say plainly what a route would cost or demand.
+            </p>
+            <p>
+              Admissions guidance, visa advisory and coaching for government examinations now sit
+              under one roof — three services, one standard of honesty about the odds.
+            </p>
+            <div className="about-band__cards">
+              <div className="about-band__card">
+                <strong>18</strong>
+                <span>Study destinations</span>
+              </div>
+              <div className="about-band__card">
+                <strong>Class 10 – PhD</strong>
+                <span>Study levels advised</span>
+              </div>
+              <div className="about-band__card">
+                <strong>6</strong>
+                <span>Visa categories</span>
+              </div>
+              <div className="about-band__card">
+                <strong>8</strong>
+                <span>Exam families taught</span>
+              </div>
+            </div>
+            <Link to="/about" className="btn">
+              <span>How we work</span>
+              <ArrowUpRight />
+            </Link>
+          </div>
+        </div>
       </section>
 
       <section className="section--tight">
         <div className="shell">
-          <div className="stats">
-            {stats.map((s) => (
-              <div className="stat" key={s.label}>
-                <div className="stat__value">
-                  {typeof s.value === "number" ? (
-                    <Counter value={s.value} suffix={s.suffix} />
-                  ) : (
-                    <span>{s.value}</span>
-                  )}
+          <div className="stats-band">
+            <div className="stats">
+              {stats.map((s) => (
+                <div className="stat" key={s.label}>
+                  <div className="stat__value">
+                    {typeof s.value === "number" ? (
+                      <Counter value={s.value} suffix={s.suffix} />
+                    ) : (
+                      <span>{s.value}</span>
+                    )}
+                  </div>
+                  <div className="stat__label">{s.label}</div>
                 </div>
-                <div className="stat__label">{s.label}</div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
-      <section className="section shell">
-        <div className="split-intro">
-          <Reveal>
-            <p className="eyebrow">Why families stay</p>
-            <p className="split-intro__statement" style={{ marginTop: "1.2rem" }}>
-              Most advice is confident. <em className="serif-em">Very little of it is verified.</em>
-            </p>
-          </Reveal>
-          <div className="split-intro__body">
-            {whyUs.map((item, i) => (
-              <Reveal key={item.title} delay={i * 60}>
-                <div className="why-row">
-                  <h3>{item.title}</h3>
-                  <p>{item.copy}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
+      <section className="section shell" style={{ paddingTop: 0 }} id="destinations">
+        <SectionHead
+          eyebrow="Where our students go"
+          title={
+            <>
+              Eighteen routes, <em>each one checked.</em>
+            </>
+          }
+          side="The right destination depends on your marks, your budget, your language score and how soon you need to move. Start with the country, then read what it actually asks of you."
+          action={{ label: "Compare all destinations", to: "/destinations" }}
+        />
+        <div className="country-grid">
+          {countries.map((c) => (
+            <Link to="/destinations" className="country-card" key={`${c.code}-${c.name}`}>
+              <span className="country-card__code">{c.code}</span>
+              <span className="country-card__name">{c.name}</span>
+              <span className="country-card__note">{c.note}</span>
+            </Link>
+          ))}
         </div>
       </section>
 
-      <section className="section shell" style={{ paddingTop: 0 }}>
+      <section className="section shell" style={{ paddingTop: 0 }} id="how">
         <SectionHead
           eyebrow="How it works"
           title={
@@ -202,17 +277,13 @@ export function HomePage() {
         />
         <div className="method">
           {method.map((m, i) => (
-            <Reveal className="method__item" key={m.num} delay={i * 70}>
+            <Reveal className="method__item" key={m.num} delay={i * 60}>
               <span className="method__num">{m.num}</span>
               <h3 className="method__title">{m.title}</h3>
               <p className="method__copy">{m.copy}</p>
             </Reveal>
           ))}
         </div>
-      </section>
-
-      <section className="shell" style={{ paddingBottom: 0 }}>
-        <PhotoStrip items={homeStrip.map((key) => photos[key])} />
       </section>
 
       <section className="band-dark section">
@@ -241,7 +312,29 @@ export function HomePage() {
         </div>
       </section>
 
-      <div className="shell">
+      <section className="section shell">
+        <SectionHead
+          eyebrow="Programmes"
+          title={
+            <>
+              Eight examination families, <em>one timetable.</em>
+            </>
+          }
+          side="Foundation batches run alongside the school and college year. Every batch receives its own timetable at induction."
+          action={{ label: "See the full exam list", to: "/exams" }}
+        />
+        <div className="country-grid">
+          {examFamilies.map((f) => (
+            <Link to="/exams" className="country-card" key={f.code}>
+              <span className="country-card__code">{f.code}</span>
+              <span className="country-card__name">{f.title}</span>
+              <span className="country-card__note">{f.duration}</span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <div className="shell" id="start">
         <ConsultationBand
           eyebrow="Admissions & advising"
           title={
@@ -252,6 +345,29 @@ export function HomePage() {
           note="A forty-five minute consultation, free of charge. Bring your marks, your budget and your questions — we will tell you what is realistic."
         />
       </div>
+
+      <section className="section--tight">
+        <div className="shell">
+          <div className="why-strip">
+            <div>
+              <IconGlobe size={22} />
+              <span>18 study destinations</span>
+            </div>
+            <div>
+              <IconCap size={22} />
+              <span>Class 10 to doctoral study</span>
+            </div>
+            <div>
+              <IconPlane size={22} />
+              <span>Visas, filings, arrivals</span>
+            </div>
+            <div>
+              <IconShield size={22} />
+              <span>Verified before recommended</span>
+            </div>
+          </div>
+        </div>
+      </section>
     </>
   );
 }

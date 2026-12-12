@@ -12,6 +12,9 @@ import "./styles/overlays.css";
 import "./styles/services.css";
 import "./styles/finish.css";
 import "./styles/smooth.css";
+import "./styles/dreamz.css";
+import "./styles/dreamz-home.css";
+import "./styles/dreamz-pages.css";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

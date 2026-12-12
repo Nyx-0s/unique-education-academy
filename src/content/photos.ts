@@ -518,20 +518,70 @@ export const homeStrip: PhotoKey[] = ["homeCounsel", "homeCorridor", "homeDesk"]
 export const galleryCarousel: PhotoKey[] = ["library", "graduation", "lab", "lecture"];
 
 /** Gallery wall, grouped so each row reads as one idea. */
-export const galleryGroups: { key: string; label: string; items: PhotoKey[] }[] = [
+export const galleryGroups: {
+  key: string;
+  label: string;
+  title: string;
+  accent: string;
+  side: string;
+  items: PhotoKey[];
+}[] = [
   {
     key: "learning",
     label: "Teaching & learning",
-    items: ["schoolkids", "mentor"],
+    title: "Where the teaching",
+    accent: "actually happens.",
+    side: "Small batches, a teacher at the board, and students who are asked questions rather than read to.",
+    items: [
+      "classroom",
+      "students",
+      "teacher",
+      "schoolkids",
+      "mentor",
+      "study",
+      "seminar",
+      "homeDesk",
+    ],
   },
   {
     key: "campus",
     label: "Campus life",
-    items: ["jnu", "hostel"],
+    title: "Rooms built for",
+    accent: "long hours.",
+    side: "Hostels, lawns, reading halls and the front desk — the ordinary furniture of an academic year.",
+    items: [
+      "homeCampus",
+      "homeStacks",
+      "homeShelves",
+      "homeCorridor",
+      "homeCounsel",
+      "jnu",
+      "hostel",
+      "desk",
+    ],
   },
   {
     key: "journey",
     label: "The journey",
-    items: ["procession", "terminal"],
+    title: "The journey, one",
+    accent: "document at a time.",
+    side: "Passports, departures and convocation days. The stages every applicant passes through.",
+    items: ["procession", "terminal", "passport", "airport", "gate", "advice", "homeCaps"],
+  },
+  {
+    key: "destinations",
+    label: "Destinations",
+    title: "The places our",
+    accent: "students land.",
+    side: "Four of the cities our applicants name most. Skylines are library images, like everything else on this page.",
+    items: ["toronto", "london", "sydney", "frankfurt"],
+  },
+  {
+    key: "exams",
+    label: "Public service",
+    title: "The hours before",
+    accent: "the hall.",
+    side: "Written papers, physical tests and the long preparation behind a government job.",
+    items: ["examHall", "physical", "officers", "railway", "homeCivic"],
   },
 ];

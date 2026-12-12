@@ -8,10 +8,8 @@ import {
   universities,
 } from "../content/education";
 import { ArrowUpRight, Check } from "../components/Icons";
-import { Figure, PhotoCredits, PhotoStrip } from "../components/Photo";
 import { ConsultationBand, PageHero, SectionHead } from "../components/sections";
 import { Reveal, usePageMeta } from "../components/primitives";
-import { photos } from "../content/photos";
 
 export function EducationPage() {
   usePageMeta(
@@ -43,13 +41,7 @@ export function EducationPage() {
         </div>
       </section>
 
-      <section className="shell">
-        <div className="photo-lead">
-          <Figure photo={photos.classroom} priority />
-        </div>
-      </section>
-
-      <section className="section shell">
+      <section className="section shell" id="levels">
         <SectionHead
           eyebrow="Levels"
           title={
@@ -81,10 +73,6 @@ export function EducationPage() {
             </Reveal>
           ))}
         </div>
-      </section>
-
-      <section className="shell" style={{ paddingBottom: "clamp(1rem,2vw,2rem)" }}>
-        <PhotoStrip items={[photos.teacher, photos.students]} />
       </section>
 
       <section className="band-dark section">
@@ -182,10 +170,6 @@ export function EducationPage() {
           </Link>
         </div>
       </section>
-
-      <div className="shell">
-        <PhotoCredits items={[photos.classroom, photos.teacher, photos.students]} />
-      </div>
 
       <div className="shell">
         <ConsultationBand

@@ -1,0 +1,996 @@
+/* ============================================================
+   Inner pages — surfaces, cards, forms, gallery
+   Cosmetic layer: colours, type, corners, shadows. Layout maths
+   stays with the earlier sheets so nothing reflows unexpectedly.
+   ============================================================ */
+
+/* --- Generic panels ----------------------------------------- */
+.form-card,
+.contact-card,
+.exam-card,
+.lang-card,
+.visa-card,
+.mode-card,
+.band-card,
+.value-card,
+.step,
+.contact-card--accent,
+.tile,
+.map-card,
+.map-embed,
+.handoff,
+.form-success,
+.notice {
+  border-radius: var(--radius);
+}
+
+.form-card,
+.map-card,
+.map-embed,
+.handoff,
+.form-success {
+  border: 1px solid var(--line);
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+}
+
+.contact-card {
+  background: #fff;
+  border: 1px solid var(--line) !important;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+
+.contact-card--accent {
+  background: var(--navy) !important;
+  border-color: var(--navy) !important;
+  color: #fff;
+}
+
+.contact-card--accent a,
+.contact-card--accent span,
+.contact-card--accent p,
+.contact-card--accent h3 {
+  color: #fff;
+}
+
+.contact-card__icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--wash-blue);
+  color: var(--blue);
+}
+
+.contact-card--accent .contact-card__icon {
+  background: rgba(232, 245, 26, 0.16);
+  color: var(--lime);
+}
+
+.contact-card__label {
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.contact-card--accent .contact-card__label {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.contact-card__phone {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.contact-card--accent .contact-card__phone {
+  color: #fff;
+}
+
+.contact-card__note {
+  color: var(--muted);
+  font-size: 0.84rem;
+}
+
+/* A long email must never break mid-word on a phone. */
+.contact-card a[href^="mailto"],
+.contact-card__link,
+.contact-card .social-list__handle {
+  overflow-wrap: anywhere;
+  word-break: normal;
+  hyphens: none;
+}
+
+.contact-card a[href^="mailto"] {
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 420px) {
+  .contact-card a[href^="mailto"] {
+    font-size: 0.76rem;
+  }
+}
+
+/* --- Rows and lists ----------------------------------------- */
+.level-row,
+.uni-row,
+.timetable__row,
+.compare__row,
+.timeline__row,
+.why-row {
+  border-color: var(--line);
+}
+
+.level-row {
+  padding-block: clamp(1.1rem, 2vw, 1.6rem);
+}
+
+.level-row__code,
+.uni-row__idx,
+.step__num {
+  color: var(--blue);
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+
+.level-row__range,
+.uni-row__type,
+.uni-row__note {
+  color: var(--muted);
+}
+
+.level-row h3,
+.uni-row__name {
+  color: var(--navy);
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+.level-row__points li {
+  color: var(--ink-soft);
+}
+
+.level-row__points svg {
+  color: var(--blue);
+}
+
+.uni-row__check {
+  background: var(--wash-blue);
+  color: var(--blue);
+  border-radius: 50%;
+}
+
+.uni-table {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.uni-row {
+  border-bottom: 1px solid var(--line);
+  padding-inline: clamp(0.9rem, 2vw, 1.4rem);
+}
+
+.uni-row:last-child {
+  border-bottom: 0;
+}
+
+.uni-row:hover {
+  background: var(--wash);
+}
+
+/* --- Steps --------------------------------------------------- */
+.step {
+  padding: 1.3rem 1.25rem;
+  background: var(--wash);
+  border: 1px solid transparent;
+}
+
+.step__num {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--blue);
+  color: #fff;
+  font-size: 0.76rem;
+}
+
+.step h3 {
+  margin-top: 0.8rem;
+  font-size: 1rem;
+  color: var(--navy);
+}
+
+.step p {
+  color: var(--ink-soft);
+  font-size: 0.87rem;
+  line-height: 1.6;
+}
+
+/* --- Exam cards --------------------------------------------- */
+.exam-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  height: 100%;
+  padding: 1.35rem 1.3rem;
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform 180ms var(--ease),
+    border-color 180ms var(--ease),
+    box-shadow 180ms var(--ease);
+}
+
+.exam-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--blue);
+  box-shadow: var(--shadow-blue);
+}
+
+.exam-card__code {
+  display: inline-grid;
+  place-items: center;
+  min-width: 34px;
+  height: 34px;
+  padding-inline: 0.5rem;
+  border-radius: 9px;
+  background: var(--wash-blue);
+  color: var(--blue);
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.exam-card__duration {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.exam-card h3 {
+  font-size: 1.05rem;
+  color: var(--navy);
+}
+
+.exam-card p,
+.exam-card ul {
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+  line-height: 1.55;
+}
+
+.exam-card ul li {
+  border-color: var(--line);
+}
+
+.exam-card__cta {
+  margin-top: auto;
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--blue) !important;
+}
+
+.exam-band__copy {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.timetable {
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.timetable__row {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.timetable__row:last-child {
+  border-bottom: 0;
+}
+
+.timetable dt {
+  color: var(--lime);
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+.timetable dd {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* --- Mode / value / band cards ------------------------------ */
+.mode-card {
+  height: 100%;
+  padding: 1.3rem;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.mode-card h3 {
+  color: #fff;
+}
+
+.mode-card p {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.mode-card__note {
+  color: var(--lime);
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.value-card {
+  padding: 1.4rem;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+
+.value-card:hover {
+  background: var(--wash);
+}
+
+.value-card__idx {
+  color: var(--blue);
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+
+.value-card h3 {
+  color: var(--navy);
+}
+
+.value-card p {
+  color: var(--ink-soft);
+}
+
+.band-card {
+  padding: 1.1rem 1.2rem;
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
+}
+
+.band-card__target {
+  color: var(--blue);
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+
+.band-card h3 {
+  color: var(--navy);
+}
+
+.band-card p {
+  color: var(--ink-soft);
+}
+
+.band-card__hours {
+  color: var(--muted);
+}
+
+.band-graphic,
+.band-card__target,
+.compare__key {
+  color: var(--blue);
+}
+
+.compare {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: #fff;
+}
+
+.compare__head {
+  background: var(--navy);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.compare__row {
+  border-bottom: 1px solid var(--line);
+}
+
+.compare__row:nth-child(even) {
+  background: var(--wash);
+}
+
+/* --- Language batches --------------------------------------- */
+.lang-card {
+  height: 100%;
+  padding: 1.3rem;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.lang-card h3 {
+  color: #fff;
+}
+
+.lang-card p,
+.lang-card ul li {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.lang-card__meta {
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 0.72rem;
+}
+
+.lang-card .mono {
+  color: var(--lime);
+}
+
+.lang-card ul {
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.lang-grid {
+  gap: 1rem;
+}
+
+/* --- Destinations ------------------------------------------- */
+.dest-grid {
+  gap: 1.1rem;
+}
+
+.dest-card {
+  height: 100%;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition:
+    transform 180ms var(--ease),
+    border-color 180ms var(--ease),
+    box-shadow 180ms var(--ease);
+}
+
+.dest-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--blue);
+  box-shadow: var(--shadow-blue);
+}
+
+.dest-card__media {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 150px;
+  background:
+    radial-gradient(220px 160px at 80% 15%, rgba(232, 245, 26, 0.22), transparent 65%),
+    linear-gradient(120deg, var(--blue-deep), var(--blue));
+  overflow: hidden;
+}
+
+.dest-card__media img {
+  display: none;
+}
+
+.dest-card__code {
+  position: relative;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.dest-card__flag {
+  position: absolute;
+  right: 0.8rem;
+  top: 0.7rem;
+  display: none;
+}
+
+.dest-card__body {
+  padding: 1.15rem 1.25rem 1.3rem;
+}
+
+.dest-card__body h3 {
+  color: var(--navy);
+  font-size: 1.08rem;
+}
+
+.dest-card__body h3 em {
+  display: block;
+  margin-top: 0.15rem;
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--blue);
+}
+
+.dest-card__body p {
+  color: var(--ink-soft);
+  font-size: 0.86rem;
+  line-height: 1.6;
+}
+
+.dest-card__body dl {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.dest-card__body dt {
+  color: var(--muted);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.dest-card__body dd {
+  color: var(--navy);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.destinations {
+  padding: clamp(1.4rem, 3vw, 2.2rem);
+  background: var(--wash);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--line);
+}
+
+.destinations__note {
+  color: var(--muted);
+}
+
+.dest {
+  padding: 0.8rem 0.9rem;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  transition:
+    border-color 150ms var(--ease),
+    box-shadow 150ms var(--ease);
+}
+
+.dest:hover {
+  border-color: var(--blue);
+  box-shadow: var(--shadow-sm);
+}
+
+.dest__flag {
+  color: var(--blue);
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.dest__name {
+  color: var(--navy);
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.dest__note {
+  color: var(--muted);
+  font-size: 0.74rem;
+}
+
+/* --- Notes strip -------------------------------------------- */
+.note-strip {
+  padding: clamp(1.3rem, 2.6vw, 1.9rem);
+  background: var(--wash);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.note-strip ul {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.note-strip li {
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+.note-strip li::before {
+  color: var(--blue);
+}
+
+.note-strip .eyebrow--plain {
+  color: var(--blue);
+}
+
+/* --- Feature grid (exams "included") ------------------------ */
+.feature-grid {
+  border-color: var(--line);
+  background: var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.feature-cell {
+  background: #fff;
+}
+
+.feature-cell__idx {
+  color: var(--blue);
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+
+/* --- Story / timeline / values ------------------------------ */
+.story__panels {
+  border-color: var(--line);
+}
+
+.story__fact {
+  background: var(--wash);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.story__fact strong {
+  color: var(--blue);
+}
+
+.timeline {
+  border-left: 2px solid var(--line);
+}
+
+.timeline__year {
+  color: var(--blue);
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+
+.timeline__title {
+  color: var(--navy);
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+.timeline__copy {
+  color: var(--ink-soft);
+}
+
+.values {
+  border-color: var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--line);
+  gap: 1px;
+}
+
+/* --- Contact form ------------------------------------------- */
+.form-card__head {
+  border-bottom-color: var(--line);
+}
+
+.form-card__head h3 {
+  color: var(--navy);
+}
+
+.field label,
+.field > span {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--ink-soft);
+}
+
+.field input,
+.field select,
+.field textarea {
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  transition:
+    border-color 150ms var(--ease),
+    box-shadow 150ms var(--ease);
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(8, 83, 196, 0.14);
+  outline: none;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: #94a2ba;
+}
+
+.field__error {
+  color: var(--red);
+  font-size: 0.76rem;
+}
+
+.form__note,
+.form__foot {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.form-fallback,
+.handoff {
+  background: var(--wash);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.form-success__mark {
+  background: var(--lime);
+  color: var(--lime-ink);
+  border-radius: 50%;
+}
+
+.form-success h3 {
+  color: var(--navy);
+}
+
+.handoff__receipt {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+/* --- Contact visit band / map ------------------------------- */
+.visit-band {
+  background: var(--navy);
+  border-radius: var(--radius-lg);
+  color: #fff;
+  overflow: hidden;
+}
+
+.visit-band h3,
+.visit-band strong {
+  color: #fff;
+}
+
+.visit-band__note {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.visit-band__photo img {
+  border-radius: 12px;
+}
+
+.map-card__art,
+.map-embed {
+  background: var(--wash);
+}
+
+.map-card__label,
+.map-pending__label {
+  color: var(--muted);
+}
+
+.map-card__street,
+.map-pending__copy {
+  color: var(--navy);
+}
+
+.map-embed__pin,
+.map-pending__pin {
+  color: var(--blue);
+}
+
+/* --- FAQ ----------------------------------------------------- */
+.faq {
+  border-color: var(--line);
+}
+
+.faq__row {
+  border-bottom: 1px solid var(--line);
+}
+
+.faq__q {
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.faq__q:hover {
+  color: var(--blue);
+}
+
+.faq__icon {
+  color: var(--blue);
+}
+
+.faq__a {
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+/* --- Photography is demoted site-wide ----------------------- */
+/* The client rejected the photographic look, so the big lead
+   images and photo strips are gone. The gallery keeps its grid. */
+.photo-lead,
+.photo-strip,
+.photo--strip,
+.visit-band__photo {
+  display: none;
+}
+
+/* The gallery is the one place photography still leads. */
+.gallery-open {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+@media (max-width: 720px) {
+  .photo-lead,
+  .photo-strip,
+  .photo--strip {
+    display: none;
+  }
+}
+
+/* --- Gallery ------------------------------------------------- */
+.photo-lead {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.tile-grid {
+  gap: 0.8rem;
+}
+
+.tile {
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--wash);
+}
+
+.tile__frame {
+  border-radius: var(--radius);
+}
+
+.tile__cap,
+.tile__meta {
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+.tile__veil {
+  background: linear-gradient(180deg, rgba(7, 27, 54, 0) 45%, rgba(7, 27, 54, 0.78));
+}
+
+.photo-credits {
+  padding: 1rem 1.1rem;
+  background: var(--wash);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  color: var(--muted);
+  font-size: 0.74rem;
+}
+
+.photo-credits a {
+  color: var(--blue);
+}
+
+.carousel {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--navy);
+}
+
+.carousel__arrow {
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--navy);
+  border-radius: 50%;
+}
+
+.carousel__dots button[aria-current="true"] {
+  background: var(--lime);
+}
+
+.photo-strip,
+.photo--strip {
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+/* --- About page --------------------------------------------- */
+.about-hero__tag {
+  color: var(--blue);
+}
+
+.about-intro {
+  color: var(--ink-soft);
+}
+
+.band-split {
+  background: var(--wash);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--line);
+}
+
+/* --- Preloader ---------------------------------------------- */
+.preloader {
+  background: var(--navy);
+  color: #fff;
+}
+
+/* The old sheet paints a paper-coloured veil over the navy panel. */
+.preloader::before {
+  background:
+    radial-gradient(70% 55% at 50% 38%, rgba(47, 123, 255, 0.35), transparent 62%),
+    var(--navy);
+}
+
+.preloader__bar {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.preloader__bar span {
+  background: var(--lime);
+}
+
+.preloader__pct,
+.preloader__desc {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.preloader__row {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.preloader__name {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+/* --- Skip link ---------------------------------------------- */
+.skip-link {
+  background: var(--blue);
+  color: #fff;
+  border-radius: 0 0 10px 0;
+}
+
+/* --- Utilities ---------------------------------------------- */
+.band-blue {
+  background: linear-gradient(112deg, var(--blue-deep), var(--blue));
+  color: #fff;
+}
+
+.section--wash {
+  background: var(--wash);
+}
+
+@media (max-width: 720px) {
+  .uni-table {
+    border-radius: 14px;
+  }
+
+  .dest-card__media {
+    min-height: 118px;
+  }
+}

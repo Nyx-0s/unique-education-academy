@@ -1,10 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { bands, batchPlan, compareRows, languageHero, languageNotes } from "../content/language";
 import { languagePrep } from "../content/immigration";
-import { photos } from "../content/photos";
 import { ArrowUpRight } from "../components/Icons";
 import { BandScale } from "../components/Graphics";
-import { Figure, PhotoCredits } from "../components/Photo";
 import { ConsultationBand, PageHero, SectionHead } from "../components/sections";
 import { Reveal, usePageMeta } from "../components/primitives";
 
@@ -154,10 +152,6 @@ export function LanguagePage() {
           ))}
         </ol>
 
-        <div className="photo-strip photo-strip--2" style={{ marginTop: "clamp(2rem,4vw,3rem)" }}>
-          <Figure photo={photos.study} />
-          <Figure photo={photos.seminar} />
-        </div>
       </section>
 
       <section className="shell" style={{ paddingBottom: "clamp(2rem,4vw,3rem)" }}>
@@ -174,10 +168,6 @@ export function LanguagePage() {
           </Link>
         </div>
       </section>
-
-      <div className="shell">
-        <PhotoCredits items={[photos.study, photos.seminar]} />
-      </div>
 
       <div className="shell">
         <ConsultationBand

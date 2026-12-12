@@ -30,11 +30,11 @@ export function GalleryPage() {
             The rooms, the rhythm, <em>the work.</em>
           </>
         }
-        side="Teaching rooms, reading halls and the points where a file becomes a journey. Photographs are library images, credited at the foot of the page."
+        side="Teaching rooms, reading halls and the points where a file becomes a journey. Photographs are library images, credited beside the collection."
       />
 
       <section className="shell">
-        <div className="photo-lead">
+        <div className="gallery-open">
           <PhotoCarousel items={galleryCarousel.map((key) => photos[key])} label="Photographs from the academy's work" />
         </div>
       </section>
@@ -45,28 +45,10 @@ export function GalleryPage() {
             eyebrow={`0${gi + 1} — ${group.label}`}
             title={
               <>
-                {group.key === "learning" ? (
-                  <>
-                    Where the teaching <em>actually happens.</em>
-                  </>
-                ) : group.key === "campus" ? (
-                  <>
-                    Rooms built for <em>long hours.</em>
-                  </>
-                ) : (
-                  <>
-                    The journey, <em>one document at a time.</em>
-                  </>
-                )}
+                {group.title} <em>{group.accent}</em>
               </>
             }
-            side={
-              group.key === "learning"
-                ? "Small batches, a teacher at the board, and students who are asked questions rather than read to."
-                : group.key === "campus"
-                  ? "Hostels, lawns and departmental buildings — the ordinary furniture of an academic year."
-                  : "Passports, departures and convocation days. The stages every applicant passes through."
-            }
+            side={group.side}
           />
           <div className="tile-grid tile-grid--pair">
             {group.photos.map((photo, i) => (

@@ -5,9 +5,7 @@ import {
   featuredDestinations,
   otherDestinations,
 } from "../content/destinations";
-import { photos } from "../content/photos";
 import { ArrowUpRight, Check } from "../components/Icons";
-import { PhotoCredits } from "../components/Photo";
 import { ConsultationBand, PageHero, SectionHead } from "../components/sections";
 import { Reveal, usePageMeta } from "../components/primitives";
 
@@ -63,14 +61,6 @@ export function DestinationsPage() {
             <Reveal key={d.code} delay={i * 60}>
               <article className="dest-card">
                 <div className="dest-card__media">
-                  <img
-                    src={photos[d.photo].src}
-                    width={photos[d.photo].width}
-                    height={photos[d.photo].height}
-                    alt={photos[d.photo].alt}
-                    loading="lazy"
-                    decoding="async"
-                  />
                   <span className="dest-card__code">{d.code}</span>
                   <span className="dest-card__flag" aria-hidden="true">
                     {d.flag}
@@ -184,10 +174,6 @@ export function DestinationsPage() {
           </ul>
         </div>
       </section>
-
-      <div className="shell">
-        <PhotoCredits items={featuredDestinations.map((d) => photos[d.photo])} />
-      </div>
 
       <div className="shell">
         <ConsultationBand
