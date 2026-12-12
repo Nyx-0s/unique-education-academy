@@ -1,11 +1,44 @@
 import { Link } from "@tanstack/react-router";
 import { allPages, brand } from "../brand";
+import { photos } from "../content/photos";
+import { ArrowUpRight, Instagram, YouTube } from "./Icons";
+
+const whatsappHref = "https://wa.me/917206760024?text=" + encodeURIComponent(
+  "Hello Unique Education Academy, I would like to book a consultation.",
+);
 
 export function SiteFooter() {
   const { contact, socials } = brand;
 
   return (
     <footer className="site-foot">
+      <div className="foot-banner">
+        <img
+          className="foot-banner__img"
+          src={photos.procession.src}
+          alt={photos.procession.alt}
+          loading="lazy"
+          decoding="async"
+        />
+        <div className="shell foot-banner__inner">
+          <div>
+            <p className="foot-banner__eyebrow">Nineteen years of files, one desk</p>
+            <p className="foot-banner__title">
+              Think Global, <em>Achieve More.</em>
+            </p>
+          </div>
+          <a
+            className="btn btn--lime foot-banner__cta"
+            href={whatsappHref}
+            target="_blank"
+            rel="noreferrer"
+          >
+            <span>Chat on WhatsApp</span>
+            <ArrowUpRight />
+          </a>
+        </div>
+      </div>
+
       <div className="shell">
         <div className="foot-top">
           <div>
@@ -82,7 +115,7 @@ export function SiteFooter() {
                   <span className="foot-note">{contact.hours}</span>
                 </li>
               </ul>
-              <div className="foot-socials">
+              <div className="foot-socials foot-socials--round">
                 {/* Chips stay quiet until a profile URL is added in brand.ts. */}
                 {socials.map((s) =>
                   s.href ? (
@@ -94,7 +127,13 @@ export function SiteFooter() {
                       target="_blank"
                       rel="noreferrer"
                     >
-                      {s.short}
+                      {s.label === "Instagram" ? (
+                        <Instagram size={16} />
+                      ) : s.label === "YouTube" ? (
+                        <YouTube size={16} />
+                      ) : (
+                        s.short
+                      )}
                     </a>
                   ) : (
                     <span key={s.label} className="social-soon" title={`${s.label} — link coming soon`}>
@@ -102,6 +141,18 @@ export function SiteFooter() {
                     </span>
                   ),
                 )}
+                <a
+                  href={whatsappHref}
+                  aria-label="Chat with the academy on WhatsApp"
+                  title="WhatsApp"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  WA
+                </a>
+                <a href={contact.phoneHref} aria-label={`Call ${contact.phone}`} title="Call the academy">
+                  ☎
+                </a>
               </div>
             </div>
           </div>

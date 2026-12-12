@@ -97,23 +97,38 @@
   font-size: 0.84rem;
 }
 
-/* A long email must never break mid-word on a phone. */
-.contact-card a[href^="mailto"],
-.contact-card__link,
-.contact-card .social-list__handle {
-  overflow-wrap: anywhere;
+/* A long email must never break mid-word on a phone. The address is the
+   widest single token on the site, so it scales with the viewport instead of
+   wrapping: 34 characters fit a 390px phone at 12px with room to spare. */
+.contact-card a[href^="mailto"] {
+  min-width: 0;
+  overflow-wrap: normal;
   word-break: normal;
   hyphens: none;
 }
 
-.contact-card a[href^="mailto"] {
-  font-size: 0.82rem;
-  line-height: 1.5;
+.contact-card a[href^="mailto"] strong {
+  display: block;
+  font-size: clamp(0.7rem, 3.05vw, 0.95rem);
+  line-height: 1.4;
+  letter-spacing: 0;
+  white-space: nowrap;
 }
 
-@media (max-width: 420px) {
+/* The corner arrow would eat the last few pixels — drop it where it matters. */
+@media (max-width: 560px) {
   .contact-card a[href^="mailto"] {
-    font-size: 0.76rem;
+    padding-right: 1rem;
+  }
+
+  .contact-card a[href^="mailto"] .contact-card__icon {
+    display: none;
+  }
+}
+
+@media (max-width: 360px) {
+  .contact-card a[href^="mailto"] strong {
+    font-size: 0.64rem;
   }
 }
 

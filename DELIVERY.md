@@ -9,12 +9,19 @@ Everything on the site is finished. This sheet is the short version for launch d
 - Nine pages: Home, Education, Immigration, Exams, Study Destinations, Language Lab, Gallery,
   Contact Us — plus About and a styled 404 page. The header carries a **More** menu; the phone tab
   bar and the footer list every page.
-- A type-led design in the blue, lime and red palette of the reference site: a dark blue opening
-  with a five-slide carousel, large Poppins headlines, lime buttons, a red contact strip and a
-  white icon navigation bar. On a phone the nav becomes a swipeable tab strip.
-- 36 licensed photographs, all self-hosted and all used in the gallery only — a four-slide
-  carousel and five titled groups — each with its author and licence beside the picture. The rest
-  of the site is deliberately free of photography.
+- A photo-led design in the blue, lime and red palette of the reference site. The home opening is
+  a five-slide carousel with the headline on the left and a photograph on the right, two buttons
+  under it, four hoverable photo service cards, four photographic visa cards, and the leadership
+  section with Dr. Vikas Gautam (Managing Director) and Mr. Sandeep Kumar (Director). The nav has
+  a plain hover/active underline, not a pill, and the footer opens on a "Think Global, Achieve
+  More" photograph with a WhatsApp button and four round social links.
+- 36 licensed photographs, self-hosted, every one credited with its author and licence. They are
+  the pictures used throughout the site — hero frames, service cards, visa routes, page banners,
+  the footer band — and the Gallery still shows all of them, grouped, with the credits.
+- Every page opens on its own photograph behind the blue wash; About carries the two leadership
+  portraits. Until you send the official portraits, those two cards show initials, so the layout
+  never has a broken image. Drop `vikas.jpg` and `sandeep.jpg` into `src/assets/team/` and they
+  appear automatically.
 - A drawn street map of the academy on the Contact page next to the real Google pin, plus a
   “before you visit” checklist.
 - Your seal logo in the header, the preloader, the browser tab and the share card.
@@ -114,7 +121,7 @@ so an enquiry is never lost.
 
 - [ ] Domain KYC done and DNS pointing at the site (HTTPS padlock visible).
 - [ ] All nine pages open, on desktop and on a phone.
-- [ ] Photographs load and the credits at the foot of each page open their source.
+- [ ] Photographs load on every page, and the Gallery credits open their source.
 - [ ] Phone links dial, email link opens the mail app, map opens the exact pin.
 - [ ] Instagram and YouTube links open the right profiles.
 - [ ] `yourdomain/api/health` shows `email-routing`; one test enquiry received.

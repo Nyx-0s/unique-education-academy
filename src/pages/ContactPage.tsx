@@ -6,6 +6,7 @@ import { PageHero, SectionHead } from "../components/sections";
 import { Reveal, usePageMeta } from "../components/primitives";
 import { Faq } from "../components/Faq";
 import { ContactMap } from "../components/Graphics";
+import { photos } from "../content/photos";
 
 type FormValues = {
   name: string;
@@ -159,6 +160,7 @@ export function ContactPage() {
   return (
     <>
       <PageHero
+        photo={{ src: photos.desk.src, alt: photos.desk.alt }}
         crumb="Contact Us"
         eyebrow="Begin here"
         title={

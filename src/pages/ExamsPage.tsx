@@ -9,6 +9,7 @@ import {
 import { ArrowUpRight } from "../components/Icons";
 import { ConsultationBand, PageHero, SectionHead } from "../components/sections";
 import { Reveal, usePageMeta } from "../components/primitives";
+import { photos } from "../content/photos";
 
 export function ExamsPage() {
   usePageMeta(
@@ -19,6 +20,7 @@ export function ExamsPage() {
   return (
     <>
       <PageHero
+        photo={{ src: photos.examHall.src, alt: photos.examHall.alt }}
         crumb="Exam Preparation"
         eyebrow={examsHero.eyebrow}
         title={

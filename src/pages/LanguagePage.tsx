@@ -5,6 +5,7 @@ import { ArrowUpRight } from "../components/Icons";
 import { BandScale } from "../components/Graphics";
 import { ConsultationBand, PageHero, SectionHead } from "../components/sections";
 import { Reveal, usePageMeta } from "../components/primitives";
+import { photos } from "../content/photos";
 
 export function LanguagePage() {
   usePageMeta(
@@ -15,6 +16,7 @@ export function LanguagePage() {
   return (
     <>
       <PageHero
+        photo={{ src: photos.study.src, alt: photos.study.alt }}
         crumb="Language Lab"
         eyebrow={languageHero.eyebrow}
         title={

@@ -555,11 +555,12 @@ i {
 }
 
 .nav__link {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
   padding: 0.55rem 0.72rem;
-  border-radius: 999px;
+  border-radius: 0;
   font-family: var(--font-display);
   font-size: 0.9rem;
   font-weight: 500;
@@ -572,7 +573,16 @@ i {
 }
 
 .nav__link::after {
-  display: none;
+  content: "";
+  position: absolute;
+  left: 0.72rem;
+  right: 0.72rem;
+  bottom: 0.2rem;
+  height: 2px;
+  background: var(--blue);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 200ms var(--ease);
 }
 
 .nav__link svg {
@@ -583,9 +593,14 @@ i {
   transition: opacity 150ms var(--ease);
 }
 
+/* Highlight on hover — no pill, no filled oval. */
 .nav__link:hover {
-  background: var(--wash);
+  background: transparent;
   color: var(--blue);
+}
+
+.nav__link:hover::after {
+  transform: scaleX(1);
 }
 
 .nav__link:hover svg {
@@ -593,9 +608,13 @@ i {
 }
 
 .nav__link.is-active {
-  background: var(--wash-blue);
+  background: transparent;
   color: var(--blue);
   font-weight: 600;
+}
+
+.nav__link.is-active::after {
+  transform: scaleX(1);
 }
 
 .nav__link.is-active svg {
@@ -706,8 +725,9 @@ i {
 }
 
 .tabbar__link {
+  position: relative;
   padding: 0.45rem 0.7rem;
-  border-radius: 999px;
+  border-radius: 0;
   font-family: var(--font-display);
   font-size: 0.78rem;
   font-weight: 500;
@@ -715,10 +735,25 @@ i {
   white-space: nowrap;
 }
 
+.tabbar__link:hover,
+.tabbar__link:focus-visible {
+  color: var(--blue);
+}
+
 .tabbar__link.is-active {
-  background: var(--wash-blue);
+  background: transparent;
   color: var(--blue);
   font-weight: 600;
+}
+
+.tabbar__link.is-active::after {
+  content: "";
+  position: absolute;
+  left: 0.7rem;
+  right: 0.7rem;
+  bottom: 0;
+  height: 2px;
+  background: var(--blue);
 }
 
 .head-call {

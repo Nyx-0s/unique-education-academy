@@ -8,6 +8,7 @@ import {
 import { ArrowUpRight, Check } from "../components/Icons";
 import { ConsultationBand, PageHero, SectionHead } from "../components/sections";
 import { Reveal, usePageMeta } from "../components/primitives";
+import { photos } from "../content/photos";
 
 export function DestinationsPage() {
   usePageMeta(
@@ -18,6 +19,7 @@ export function DestinationsPage() {
   return (
     <>
       <PageHero
+        photo={{ src: photos.london.src, alt: photos.london.alt }}
         crumb="Destinations"
         eyebrow="Study destinations"
         title={

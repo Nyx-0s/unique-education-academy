@@ -4,6 +4,8 @@ import { approach, story, values } from "../content/site";
 import { ArrowUpRight } from "../components/Icons";
 import { ConsultationBand, PageHero, SectionHead } from "../components/sections";
 import { Reveal, usePageMeta } from "../components/primitives";
+import { TeamCard, leadership } from "../components/TeamCard";
+import { photos } from "../content/photos";
 
 function BlueprintArt() {
   return (
@@ -47,6 +49,7 @@ export function AboutPage() {
   return (
     <>
       <PageHero
+        photo={{ src: photos.mentor.src, alt: photos.mentor.alt }}
         crumb="About"
         eyebrow="The academy"
         title={
@@ -115,6 +118,25 @@ export function AboutPage() {
               </Reveal>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="section shell team-band" id="team">
+        <SectionHead
+          eyebrow="Who you will sit with"
+          title={
+            <>
+              Two people, <em>one desk.</em>
+            </>
+          }
+          side="Appointments are taken by the leadership, not a call centre. Ask for either name when you book."
+        />
+        <div className="team-grid">
+          {leadership.map((person, i) => (
+            <Reveal key={person.slug} delay={i * 80}>
+              <TeamCard person={person} featured={i === 0} />
+            </Reveal>
+          ))}
         </div>
       </section>
 

@@ -10,6 +10,7 @@ import {
 import { ArrowUpRight, Check } from "../components/Icons";
 import { ConsultationBand, PageHero, SectionHead } from "../components/sections";
 import { Reveal, usePageMeta } from "../components/primitives";
+import { photos } from "../content/photos";
 
 export function ImmigrationPage() {
   usePageMeta(
@@ -20,6 +21,7 @@ export function ImmigrationPage() {
   return (
     <>
       <PageHero
+        photo={{ src: photos.airport.src, alt: photos.airport.alt }}
         crumb="Immigration"
         eyebrow={immigrationHero.eyebrow}
         title={

@@ -3,6 +3,7 @@ import { brand } from "../brand";
 import { commitments, method, pillars, stats } from "../content/site";
 import { featuredDestinations, otherDestinations } from "../content/destinations";
 import { examFamilies } from "../content/exams";
+import { photos } from "../content/photos";
 import { ArrowUpRight } from "../components/Icons";
 import { IconCap, IconChat, IconGlobe, IconPlane, IconShield, IconUsers } from "../components/LineIcons";
 import { ConsultationBand, SectionHead } from "../components/sections";
@@ -23,6 +24,11 @@ const slides: HeroSlide[] = [
     ],
     badge: { value: "18", label: "Countries" },
     card: ["Recognition verified first", "Costs quoted in writing", "One advisor per file"],
+    photo: {
+      src: photos.homeCampus.src,
+      alt: "Students on a campus walkway between lectures",
+      caption: "On campus · the years between school and a career",
+    },
   },
   {
     eyebrow: "Immigration · Visas & residency",
@@ -37,6 +43,11 @@ const slides: HeroSlide[] = [
     ],
     badge: { value: "6", label: "Visa routes" },
     card: ["Documents read as an officer reads them", "Financial evidence prepared properly", "Interview practice included"],
+    photo: {
+      src: photos.passport.src,
+      alt: "A passport and travel documents laid out before a visa appointment",
+      caption: "Documents first · the file that decides the route",
+    },
   },
   {
     eyebrow: "Language lab · IELTS & PTE",
@@ -51,6 +62,11 @@ const slides: HeroSlide[] = [
     ],
     badge: { value: "7", label: "Target band" },
     card: ["Four skills, marked separately", "Writing corrected by a trainer", "Speaking under exam conditions"],
+    photo: {
+      src: photos.study.src,
+      alt: "Students reading at long tables in a library hall",
+      caption: "Reading hall · the weeks before a test",
+    },
   },
   {
     eyebrow: "Public service · Exam coaching",
@@ -65,6 +81,11 @@ const slides: HeroSlide[] = [
     ],
     badge: { value: "8", label: "Exam families" },
     card: ["Batches of 12 – 35 learners", "Answer scripts evaluated", "Mentoring to the interview"],
+    photo: {
+      src: photos.examHall.src,
+      alt: "Candidates seated at desks in a large examination hall",
+      caption: "Examination hall · prepared, not hopeful",
+    },
   },
   {
     eyebrow: "Eighteen destinations · One desk",
@@ -79,6 +100,47 @@ const slides: HeroSlide[] = [
     ],
     badge: { value: "18", label: "Destinations" },
     card: ["Profile first, country second", "Post-study routes mapped", "Arrival planned before departure"],
+    photo: {
+      src: photos.graduation.src,
+      alt: "Graduates in gowns throwing caps into the air",
+      caption: "Convocation · the file closes, the next stage opens",
+    },
+  },
+];
+
+const pillarPhotos: Record<string, { src: string; alt: string }> = {
+  Education: { src: photos.teacher.src, alt: photos.teacher.alt },
+  Immigration: { src: photos.airport.src, alt: photos.airport.alt },
+  "Exam Preparation": { src: photos.officers.src, alt: photos.officers.alt },
+  Exams: { src: photos.officers.src, alt: photos.officers.alt },
+};
+
+/* The four visa families the reference site leads with — each one gets a
+   photograph, a hover lift and a single line of plain language. */
+const visaRoutes = [
+  {
+    title: "Tourist visa",
+    note: "Short visits, family events and holidays",
+    copy: "Itinerary, funds and a return plan that reads as a genuine visit rather than an attempt to stay.",
+    photo: photos.gate,
+  },
+  {
+    title: "Family visa",
+    note: "Spouses, children and parents",
+    copy: "Relationship evidence assembled properly — the part most applications get wrong.",
+    photo: photos.homeCounsel,
+  },
+  {
+    title: "Study visa",
+    note: "Admission to arrival",
+    copy: "Offer, tuition, living funds and the interview, prepared in the order the officer reads them.",
+    photo: photos.students,
+  },
+  {
+    title: "Skilled work visa",
+    note: "Employer-backed routes",
+    copy: "Eligibility checked against the occupation list before an employer ever sees the file.",
+    photo: photos.advice,
   },
 ];
 
@@ -155,6 +217,14 @@ export function HomePage() {
           {pillars.map((pillar, i) => (
             <Reveal key={pillar.title} delay={i * 70}>
               <Link to={pillar.to} className="pillar">
+                <span className="pillar__media">
+                  <img
+                    src={pillarPhotos[pillar.title].src}
+                    alt={pillarPhotos[pillar.title].alt}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </span>
                 <div className="pillar__top">
                   <span className="pillar__num">{pillar.num}</span>
                   <span className="pillar__arrow" aria-hidden="true">
@@ -175,6 +245,40 @@ export function HomePage() {
               </Link>
             </Reveal>
           ))}
+        </div>
+      </section>
+
+      <section className="section visa-strip" id="visas">
+        <div className="shell">
+          <SectionHead
+            eyebrow="Visa services"
+            title={
+              <>
+                Four ways across <em>a border.</em>
+              </>
+            }
+            side="Every route starts with eligibility, not paperwork. Pick the one that matches your reason for travelling and we will tell you what it needs."
+          />
+          <div className="visa-grid">
+            {visaRoutes.map((v, i) => (
+              <Reveal key={v.title} delay={i * 70}>
+                <Link to="/immigration" className="visa-card">
+                  <span className="visa-card__media">
+                    <img src={v.photo.src} alt={v.photo.alt} loading="lazy" decoding="async" />
+                  </span>
+                  <span className="visa-card__body">
+                    <span className="visa-card__note">{v.note}</span>
+                    <h3>{v.title}</h3>
+                    <p>{v.copy}</p>
+                    <span className="visa-card__link">
+                      See the route
+                      <ArrowUpRight size={12} />
+                    </span>
+                  </span>
+                </Link>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </section>
 

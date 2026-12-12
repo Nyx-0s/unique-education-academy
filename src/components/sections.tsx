@@ -44,14 +44,22 @@ export function PageHero({
   title,
   side,
   eyebrow,
+  photo,
 }: {
   crumb: string;
   title: ReactNode;
   side: ReactNode;
   eyebrow: string;
+  /** Optional photograph that sits behind the blue wash. */
+  photo?: { src: string; alt: string };
 }) {
   return (
-    <header className="page-hero">
+    <header className={`page-hero ${photo ? "page-hero--photo" : ""}`.trim()}>
+      {photo ? (
+        <span className="page-hero__photo">
+          <img src={photo.src} alt="" aria-hidden="true" loading="eager" decoding="async" />
+        </span>
+      ) : null}
       <div className="shell page-hero__inner">
         <div>
           <div className="page-hero__crumb">

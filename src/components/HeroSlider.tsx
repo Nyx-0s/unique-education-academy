@@ -11,6 +11,7 @@ export type HeroSlide = {
   facts: { k: string; v: string }[];
   badge: { value: string; label: string };
   card: string[];
+  photo: { src: string; alt: string; caption: string };
 };
 
 const ROTATE_MS = 7000;
@@ -87,18 +88,31 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
           </ul>
         </div>
 
-        <div className="hero-art" aria-hidden="true">
-          <span className="hero-art__ring hero-art__ring--1" />
-          <span className="hero-art__ring hero-art__ring--2" />
-          <div className="hero-art__disc">
+        <div className="hero-art">
+          <span className="hero-art__ring hero-art__ring--1" aria-hidden="true" />
+          <span className="hero-art__ring hero-art__ring--2" aria-hidden="true" />
+          <figure className="hero-art__frame">
+            <img
+              key={slide.photo.src}
+              src={slide.photo.src}
+              alt={slide.photo.alt}
+              width={960}
+              height={720}
+              loading={index === 0 ? "eager" : "lazy"}
+              decoding="async"
+            />
+            <figcaption className="hero-art__caption">
+              <span className="hero-art__caption-note">{slide.photo.caption}</span>
+              <ul className="hero-art__list">
+                {slide.card.map((line) => (
+                  <li key={line}>{line}</li>
+                ))}
+              </ul>
+            </figcaption>
+          </figure>
+          <div className="hero-art__disc" aria-hidden="true">
             <strong>{slide.badge.value}</strong>
             <span>{slide.badge.label}</span>
-          </div>
-          <span className="hero-art__stamp">Admissions open</span>
-          <div className="hero-art__card">
-            {slide.card.map((line) => (
-              <span key={line}>{line}</span>
-            ))}
           </div>
         </div>
       </div>
