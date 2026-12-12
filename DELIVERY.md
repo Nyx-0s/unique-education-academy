@@ -68,24 +68,40 @@ git config user.email "services.uniqueeducation@gmail.com"
 git config user.name "Unique Education Academy"
 git add -A
 git commit -m "Unique Education Academy website"
-git remote add origin https://github.com/YOUR-NAME/unique-education-academy.git
-git push -u origin main
+git remote add origin https://github.com/Nyx-0s/unique-education-academy.git
+git push -u --force origin main
 ```
+
+`--force` is needed because the repository already holds the older upload, and this ZIP starts a
+fresh history. It replaces that history - the site files themselves are the newest build, and
+Cloudflare only builds whatever is at the top of the branch.
+
+To leave the old history untouched instead, push to a new branch and point Cloudflare at it:
+
+```sh
+git push -u origin main:release-2026
+```
+
+then Cloudflare → your project → **Settings → Build → Production branch** → `release-2026`.
 
 If GitHub asks for a password, paste a **Personal Access Token** (GitHub → Settings → Developer
 settings → Tokens (classic) → Generate new token → tick `repo`), never the account password.
 
-If the push is rejected because the repository already has a README, run
-`git pull --rebase origin main` then push again.
-
 **B. Deploy from GitHub to Cloudflare.**
 
+The project is a Cloudflare Worker with static assets (`wrangler.jsonc`, `worker/index.ts`), so
+the enquiry form works without extra wiring.
+
 1. Cloudflare → **Workers & Pages → Create → Connect to Git**, pick the repository.
-2. Build command `bun run build`, output directory `dist`. Under **Build → Environment
-   variables**, add `SITE_URL` = `https://uniqueeducationacademy.in` so the sitemap, canonical URLs
-   and the share card carry the real domain.
+2. Build command `bun run build`, deploy command `bunx wrangler deploy`. Under **Build →
+   Environment variables**, add `SITE_URL` = `https://uniqueeducationacademy.in` so the sitemap,
+   canonical URLs and the share card carry the real domain.
 3. **Settings → Variables and Secrets** → add `WEB3FORMS_KEY` (secret) so the form keeps emailing.
+   `ENQUIRY_TO` is already set in `wrangler.jsonc`.
 4. **Settings → Domains & Routes → Add custom domain** and enter your domain.
+
+Every push to the production branch rebuilds and redeploys the site automatically. There is nothing
+to copy by hand after the first connection.
 
 Either route gives you HTTPS automatically.
 
