@@ -365,8 +365,15 @@
   .msheet__actions .btn {
     justify-content: center;
     min-height: 48px;
-    font-size: 0.82rem;
-    padding-inline: 0.5rem;
+    font-size: 0.78rem;
+    padding-inline: 0.35rem;
+    white-space: nowrap;
+  }
+
+  .msheet__actions .btn svg {
+    width: 14px;
+    height: 14px;
+    flex: none;
   }
 
   .msheet__ghost {
