@@ -1329,48 +1329,188 @@
   background: var(--lime);
 }
 
-/* One director, one desk: the About team band holds a single card, so it
-   spans the row instead of leaving an empty second column. */
-.team-band .team-grid {
-  grid-template-columns: minmax(0, 1fr);
-  max-width: 880px;
+/* --- One person, one desk: the Director's section -------------
+   A full-width band, not a card: the portrait keeps its native 3:4
+   frame on the left and his name, remit and principles sit on the
+   right, so nothing is cropped away. */
+.director-band {
+  background:
+    radial-gradient(900px 420px at 92% 0%, rgba(47, 123, 255, 0.1), transparent 62%),
+    linear-gradient(180deg, var(--wash) 0%, #fff 78%);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
 }
 
-.team-band .person {
-  grid-template-columns: minmax(0, 0.52fr) minmax(0, 1fr);
+.director {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  gap: clamp(1.8rem, 4.4vw, 4.2rem);
+  align-items: start;
+  margin-top: clamp(1.8rem, 3.4vw, 2.8rem);
 }
 
-/* The Director's portrait is a 4:5 photograph. Giving the media column the
-   same ratio shows the whole frame instead of cropping into the forehead. */
-.team-band .person__media {
-  min-height: 0;
-  aspect-ratio: 4 / 5;
+/* Native 3:4 photograph: object-fit never has to cut anything off. */
+.director__media {
+  position: relative;
+  margin: 0;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--wash-blue);
+  box-shadow: 0 24px 60px rgba(7, 27, 54, 0.16);
 }
 
-.team-band .person__body {
-  justify-content: center;
-  padding: 2rem 1.9rem;
+.director__media::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 4px;
+  background: var(--lime);
 }
 
-.team-band .person__name {
-  font-size: clamp(1.35rem, 2vw, 1.7rem);
+.director__media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: center top;
 }
 
-@media (max-width: 760px) {
-  .team-band .person {
+.director__monogram {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 3 / 4;
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 6vw, 4.4rem);
+  font-weight: 760;
+  color: #fff;
+  background: linear-gradient(140deg, var(--blue-deep), var(--blue));
+}
+
+.director__media figcaption {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 1.5rem 1.15rem 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.9);
+  background: linear-gradient(180deg, transparent, rgba(4, 16, 31, 0.78));
+}
+
+.director__body {
+  padding-top: 0.4rem;
+}
+
+.director__role {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: clamp(0.72rem, 1.1vw, 0.84rem);
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+
+.director__name {
+  margin: 0.5rem 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.9vw, 3rem);
+  font-weight: 760;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.director__lead {
+  margin: 1rem 0 0;
+  max-width: 46ch;
+  font-size: clamp(1rem, 1.25vw, 1.12rem);
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+.director__principles {
+  margin-top: clamp(1.6rem, 2.6vw, 2.2rem);
+  padding-top: clamp(1.3rem, 2.2vw, 1.8rem);
+  border-top: 1px solid var(--line-strong);
+}
+
+.director__principles-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.08rem, 1.7vw, 1.32rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.director__principles-intro {
+  margin: 0.4rem 0 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.director__list {
+  margin: 1.1rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0;
+}
+
+.director__list li {
+  display: grid;
+  grid-template-columns: 2.1rem minmax(0, 1fr);
+  gap: 0.8rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.director__list li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.director__num {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  color: var(--blue);
+  padding-top: 0.25rem;
+}
+
+.director__principle {
+  display: grid;
+  gap: 0.18rem;
+}
+
+.director__principle strong {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 680;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.director__principle span {
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 860px) {
+  .director {
     grid-template-columns: minmax(0, 1fr);
+    gap: 1.4rem;
   }
 
-  .team-band .person__media {
-    min-height: 0;
-    aspect-ratio: 1 / 1;
-  }
-
-  .team-band .person__media img {
-    object-position: center 22%;
-  }
-
-  .team-band .person__body {
-    padding: 1.4rem 1.3rem;
+  .director__media {
+    max-width: 460px;
+    width: 100%;
   }
 }
+

@@ -4,7 +4,7 @@ import { approach, story, values } from "../content/site";
 import { ArrowUpRight } from "../components/Icons";
 import { ConsultationBand, PageHero, SectionHead } from "../components/sections";
 import { Reveal, usePageMeta } from "../components/primitives";
-import { TeamCard, leadership } from "../components/TeamCard";
+import { DirectorSection } from "../components/DirectorSection";
 import { photos } from "../content/photos";
 
 export function AboutPage() {
@@ -101,22 +101,20 @@ export function AboutPage() {
         </div>
       </section>
 
-      <section className="section shell team-band" id="team">
-        <SectionHead
-          eyebrow="Who you will sit with"
-          title={
-            <>
-              One person, <em>one desk.</em>
-            </>
-          }
-          side="Appointments are taken by the Director himself, not a call centre. Every file is read and signed on this desk."
-        />
-        <div className="team-grid">
-          {leadership.map((person, i) => (
-            <Reveal key={person.slug} delay={i * 80}>
-              <TeamCard person={person} featured={i === 0} />
-            </Reveal>
-          ))}
+      <section className="director-band section" id="team">
+        <div className="shell">
+          <SectionHead
+            eyebrow="Who you will sit with"
+            title={
+              <>
+                One person, <em>one desk.</em>
+              </>
+            }
+            side="Appointments are taken by the Director himself, not a call centre. Every file is read and signed on this desk."
+          />
+          <Reveal>
+            <DirectorSection />
+          </Reveal>
         </div>
       </section>
 

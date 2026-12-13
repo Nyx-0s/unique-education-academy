@@ -12,14 +12,16 @@ Everything on the site is finished. This sheet is the short version for launch d
 - A photo-led design in the blue, lime and red palette of the reference site. The home opening is
   a five-slide carousel with the headline on the left and a photograph on the right, two buttons
   under it, four hoverable photo service cards, four photographic visa cards, and the About
-  section "One person, one desk" with Mr. Sandeep Kumar (Director). The nav has
+  section "One person, one desk" — Mr. Sandeep Sharma (Director), his remit and his four
+  working principles. The nav has
   a plain hover/active underline, not a pill, and the footer opens on a "Think Global, Achieve
   More" photograph with a WhatsApp button and four round social links.
 - 40 licensed photographs, self-hosted, every one credited with its author and licence. The airport photo the client rejected is gone from the project; Immigration now opens on a plane in open sky. They are
   the pictures used throughout the site — hero frames, service cards, visa routes, page banners,
   the footer band — and the Gallery still shows all of them, grouped, with the credits.
 - Every page opens on its own photograph behind the blue wash; About carries the Director's
-  portrait. Until you send the official photograph, the card shows initials, so the layout never
+  portrait. The Director section shows the whole photograph in a 3:4 column on the left with
+  his name, remit and principles on the right; until a file exists it shows initials, so the layout never
   has a broken image. Drop `sandeep.jpg` into `src/assets/team/` and it appears automatically.
 - A drawn street map of the academy on the Contact page next to the real Google pin, plus a
   “before you visit” checklist.
