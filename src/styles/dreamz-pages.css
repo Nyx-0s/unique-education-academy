@@ -1340,8 +1340,11 @@
   grid-template-columns: minmax(0, 0.52fr) minmax(0, 1fr);
 }
 
+/* The Director's portrait is a 4:5 photograph. Giving the media column the
+   same ratio shows the whole frame instead of cropping into the forehead. */
 .team-band .person__media {
-  min-height: 280px;
+  min-height: 0;
+  aspect-ratio: 4 / 5;
 }
 
 .team-band .person__body {
@@ -1360,7 +1363,11 @@
 
   .team-band .person__media {
     min-height: 0;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 1 / 1;
+  }
+
+  .team-band .person__media img {
+    object-position: center 22%;
   }
 
   .team-band .person__body {
